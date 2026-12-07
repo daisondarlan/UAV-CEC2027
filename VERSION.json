@@ -1,0 +1,10 @@
+{
+  "package": "UAV-CEC2027 participant package",
+  "version": "1.0.0-rc1",
+  "built_from_organizer_commit": "b27197daa023f3cf75e72e074737b15052da1385",
+  "platemo_commit": "d25e65d1ffba58dbf4d7e1b5259786187d12968a",
+  "static_reference_sha256": "c569a37c46b4ca1bde95498cb096ac20587c233818420debf970784146080e55",
+  "dynamic_reference_sha256": "6afe7fba59fe3939a0e30c8f1da9fb7d22a03fdf43eabc507b756b3cf50a7c98",
+  "static_instances": 14,
+  "dynamic_instances": 27
+}

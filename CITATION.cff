@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use these problems, please cite the benchmark paper below."
+title: "UAV-CEC2027: Multiobjective Optimization for UAV Path Planning (static and dynamic tracks)"
+authors:
+  - family-names: Darlan
+    given-names: Daison
+  - family-names: Mallipeddi
+    given-names: Rammohan
+  - family-names: Adedigba
+    given-names: Adeyinka P.
+  - family-names: Ajani
+    given-names: Oladayo S.
+version: "1.0.0-rc1"
+preferred-citation:
+  type: article
+  title: "A multi-objective benchmark for UAV path planning with baseline results"
+  authors:
+    - family-names: Darlan
+      given-names: Daison
+    - family-names: Ajani
+      given-names: Oladayo S.
+    - family-names: Paul
+      given-names: Anand
+    - family-names: Mallipeddi
+      given-names: Rammohan
+  journal: "Swarm and Evolutionary Computation"
+  volume: 96
+  start: 101968
+  year: 2025
+  doi: "10.1016/j.swevo.2025.101968"

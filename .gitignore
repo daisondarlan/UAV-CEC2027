@@ -1,0 +1,9 @@
+# MATLAB and OS files
+*.asv
+*.mex*
+slprj/
+.DS_Store
+Thumbs.db
+# Your run outputs
+results/
+*.log
