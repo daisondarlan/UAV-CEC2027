@@ -18,6 +18,7 @@ classdef MyDynamicAlgorithm < ALGORITHM
 %      (e.g. unique(Population.decs,'rows','stable')); zeros(0,Problem.D)
 %      reports an empty set. Reports cost no FE and return nothing.
 %   5. If you stop before the budget, call Problem.DeclareStop() and return.
+%      All checkpoints strictly after the declared termination score zero.
 %   6. Do not call PlatEMO metrics, FinalizeReports, or anything that
 %      computes objectives or constraints outside the counted evaluation.
 % Population size, operators, change response, constraint handling and
