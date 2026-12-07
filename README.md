@@ -1,8 +1,8 @@
 # Multiobjective Optimization for UAV Path Planning: Static and Dynamic Challenges
 
-Competition package for the proposed IEEE CEC 2027 competition. Website: <https://daisondarlan.github.io/UAV-CEC2027/>
+Competition package for the proposed IEEE CEC 2027 competition. Website, with an interactive 3-D view of every instance: <https://daisondarlan.github.io/UAV-CEC2027/>
 
-Every candidate solution is a three-dimensional route for an unmanned aerial vehicle (UAV), encoded as a real-valued vector of spline control points. The problems are constrained multiobjective problems with a fixed budget of function evaluations (FEs); no knowledge of UAVs is needed.
+Every candidate solution is a three-dimensional route for an unmanned aerial vehicle (UAV) flying over 3-D terrain, buildings and restricted airspace, encoded as a real-valued vector of spline control points. The problems are constrained multiobjective problems with a fixed budget of function evaluations (FEs); no knowledge of UAVs is needed.
 
 - **Track A (static):** 14 terrain maps, 9 to 27 variables, 2 objectives (route length, mean altitude), 5 constraints, 10,000 FEs per run.
 - **Track B (dynamic):** 27 instances in which air traffic, weather and restricted areas change the problem every B evaluations; 23 variables, 3 objectives (adds flight risk), 5 constraints, 24B FEs per run.
@@ -113,7 +113,7 @@ competition/                            Track B: counted interface, run and scor
 dynuav/                                 Track B problem definition (DYNUAV)
 problems_dynamic/                       the 27 instances
 organizer/                              ranking scripts used by the organizers
-docs/                                   rules and website
+docs/                                   rules and website (preview locally with: cd docs; python3 -m http.server)
 ```
 
 `SHA256SUMS` lists the checksums of all package files. The reference files are identified by their SHA-256 digests: Track A `c569a37c46b4ca1bde95498cb096ac20587c233818420debf970784146080e55`, Track B `6afe7fba59fe3939a0e30c8f1da9fb7d22a03fdf43eabc507b756b3cf50a7c98`.

@@ -51,7 +51,7 @@ nav a:hover,nav a:focus-visible{color:#fff;box-shadow:inset 0 -3px var(--haz)}
 @media(max-width:760px){nav .links{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:18px;width:100%;padding-bottom:4px}nav a{flex:none;padding:6px 0}}
 </style>
 <div class="draft">Proposed competition for IEEE CEC 2027, not yet accepted. Rules and dates may change.</div>
-<nav aria-label="Sections"><div class="wrap"><b>UAV-CEC 2027</b><span class="links"><a href="#tracks">Tracks</a><a href="#problems">Problems</a><a href="#difficulty">Difficulty</a><a href="#evaluation">Evaluation</a><a href="#participate">Participate</a><a href="#dates">Dates</a><a href="#organizers">Organizers</a><a href="https://github.com/daisondarlan/UAV-CEC2027">Code</a><a href="https://github.com/daisondarlan/UAV-CEC2027/blob/main/docs/RULES.md">Rules</a></span></div></nav>
+<nav aria-label="Sections"><div class="wrap"><b>UAV-CEC 2027</b><span class="links"><a href="#explore">3-D view</a><a href="#tracks">Tracks</a><a href="#problems">Problems</a><a href="#difficulty">Difficulty</a><a href="#evaluation">Evaluation</a><a href="#participate">Participate</a><a href="#dates">Dates</a><a href="#organizers">Organizers</a><a href="https://github.com/daisondarlan/UAV-CEC2027">Code</a><a href="https://github.com/daisondarlan/UAV-CEC2027/blob/main/docs/RULES.md">Rules</a></span></div></nav>
 
 <style>
 .hero{background:var(--sky);color:#fff;padding-bottom:0}
@@ -90,8 +90,8 @@ nav a:hover,nav a:focus-visible{color:#fff;box-shadow:inset 0 -3px var(--haz)}
     </div>
   </div>
   <div class="pic">
-    <img src="assets/hero.png" width="1600" height="780" alt="Left: a route from start to goal on a city map, bent smoothly by five control points around a circular no-fly zone. Right: a city airspace with a weather cell and several moving hazard areas.">
-    <div class="labels"><div><b>Track A · static</b>A route is a B-spline through control points; it must clear buildings, stay below the ceiling and avoid the no-fly zone.</div><div><b>Track B · dynamic</b>Hazards move, appear and grow. Orange areas are hard constraints; the dashed blue weather cell only adds risk.</div></div>
+    <img src="assets/hero.png" width="2200" height="1040" alt="Two 3-D scenes. Left: a route curving between tall city buildings past a cylindrical no-fly zone. Right: a suburban airspace with a weather cell, a restricted column and two aircraft-sized hazards above the houses.">
+    <div class="labels"><div><b>Track A · static</b>A route is a 3-D B-spline through control points; it must clear buildings, stay below the ceiling and avoid the no-fly zone.</div><div><b>Track B · dynamic</b>Hazards are 3-D volumes that move, appear and grow. Orange volumes are hard constraints; the blue weather cell only adds risk.</div></div>
   </div>
 </div></header>
 
@@ -104,6 +104,61 @@ nav a:hover,nav a:focus-visible{color:#fff;box-shadow:inset 0 -3px var(--haz)}
 .card dd{margin:0}
 @media(max-width:760px){.cols{grid-template-columns:1fr}}
 </style>
+<style>
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(16px,2.5vw,32px);align-items:start;margin-top:12px}
+.stage{position:relative;background:#fff;border:1px solid var(--line);border-radius:8px;height:clamp(380px,58vh,620px);overflow:hidden}
+#plot3d{position:absolute;inset:0}
+.stage .msg{position:absolute;inset:0;display:grid;place-items:center;color:#4b5868;font-size:15px;padding:24px;text-align:center}
+.panel label{display:block;font-weight:600;margin:14px 0 6px}
+.panel label:first-child{margin-top:0}
+.panel select{width:100%;min-height:44px;font:16px "Source Sans 3",sans-serif;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{flex:1;min-height:44px;border:0;background:var(--bg);color:var(--ink);font:15px "Source Sans 3",sans-serif;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--sky);color:#fff}
+.panel input[type=range]{width:100%;accent-color:var(--haz);min-height:44px}
+.timeval{font-family:"Barlow Semi Condensed",sans-serif;font-size:22px;font-weight:600}
+.key{list-style:none;padding:0;margin:14px 0 0;font-size:14.5px;color:var(--mute)}
+.key li{display:flex;gap:8px;align-items:center;margin:4px 0}
+.key i{display:inline-block;width:22px;height:0;border-top:3px solid;flex:none}
+.info{font-size:15px;margin-top:12px}
+.dyn-only[hidden]{display:none}
+@media(max-width:860px){.viewer{grid-template-columns:1fr}}
+</style>
+<section class="band" id="explore"><div class="wrap">
+  <h2>The problems are three-dimensional</h2>
+  <p>A route is a curve in 3-D space. It must stay above buildings and terrain, below an altitude ceiling, and outside no-fly zones that extend from the ground upwards. In Track B the hazards are 3-D volumes that move, appear and grow, so the problem is 3-D in space and changes in time. Drag to rotate, scroll to zoom.</p>
+  <div class="viewer">
+    <div class="stage"><div id="plot3d" role="img" aria-label="Interactive 3-D view of the selected instance"></div><div class="msg" id="msg3d">Loading the 3-D view…</div></div>
+    <div class="panel">
+      <label for="inst3d">Instance</label>
+      <select id="inst3d">
+        <optgroup label="Track A: static (anchor route shown)">
+          <option value="s1">1 · City 100</option><option value="s2" selected>2 · City 100, no-fly zone</option><option value="s3">3 · City 150</option><option value="s4">4 · City 70, no-fly zone</option>
+          <option value="s5">5 · Mountain 100</option><option value="s6">6 · Mountain 100, central no-fly zone</option><option value="s7">7 · Mountain 100, offset no-fly zone</option><option value="s8">8 · Mountain 200</option><option value="s9">9 · Mountain 200, central no-fly zone</option><option value="s10">10 · Mountain 200, offset no-fly zone</option>
+          <option value="s11">11 · Suburban 110, no-fly zone</option><option value="s12">12 · Suburban 120</option><option value="s13">13 · Suburban 180</option><option value="s14">14 · Suburban 80, no-fly zone</option>
+        </optgroup>
+        <optgroup label="Track B: dynamic airspace">
+          <option value="dcity">City</option><option value="dsuburban">Suburban</option><option value="dmountain">Mountain</option>
+        </optgroup>
+      </select>
+      <div class="dyn-only" id="dynctl" hidden>
+        <label>Severity</label>
+        <div class="seg" id="sev3d"><button type="button" data-v="lo" aria-pressed="false">Low</button><button type="button" data-v="md" aria-pressed="true">Medium</button><button type="button" data-v="hi" aria-pressed="false">High</button></div>
+        <label for="time3d">Departure time <span class="timeval" id="tval">60 s</span></label>
+        <input type="range" id="time3d" min="0" max="11" step="1" value="6">
+      </div>
+      <p class="info" id="info3d"></p>
+      <ul class="key">
+        <li><i style="border-color:#111"></i>Route (Track A anchor)</li>
+        <li><i style="border-color:#d55e00"></i>No-fly zone or hard hazard</li>
+        <li><i style="border-color:#56b4e9"></i>Weather cell (risk only)</li>
+      </ul>
+    </div>
+  </div>
+  <p class="cap">Heights are block maxima on a 2 m grid, capped a little above the ceiling. The vertical scale differs between terrains, so spheres can look flattened on the mountain maps. Track B shows the hazards at the selected departure time; the evaluator uses the time at which the UAV reaches each point.</p>
+</div></section>
+
 <section class="band" id="tracks"><div class="wrap">
   <h2>Two tracks, one kind of problem</h2>
   <p>Both tracks use the same representation and the same two route objectives, length and mean altitude. Enter one track or both. Scores of the two tracks are never combined.</p>
@@ -315,5 +370,65 @@ footer .cols{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
     <p><a href="https://ieeecec.org/2027/">IEEE CEC 2027</a></p>
   </div>
 </div></footer>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<script>
+{
+const HAZ='#d55e00',WX='#56b4e9',INK='#111111',INK2='#5a5a5a';
+const GREYS=[[0,'#f4f4f2'],[0.35,'#cfd3d6'],[1,'#5d6770']];
+const NAMES={city:'City',suburban:'Suburban',mountain:'Mountain'};
+const cache={};
+let cur=null,sev='md',k=6;
+const el=document.getElementById('plot3d'),msg=document.getElementById('msg3d');
+const sel=document.getElementById('inst3d'),dyn=document.getElementById('dynctl');
+const slider=document.getElementById('time3d'),tval=document.getElementById('tval'),info=document.getElementById('info3d');
+function load(name){
+  if(cache[name])return Promise.resolve(cache[name]);
+  return fetch('assets/3d/'+name+'.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>(cache[name]=d));
+}
+function terrain(d){let m=0;for(const r of d.z)for(const v of r)if(v>m)m=v;
+  return {type:'surface',x:d.g,y:d.g,z:d.z,colorscale:GREYS,cmin:0,cmax:m||1,showscale:false,hoverinfo:'skip',
+    lighting:{ambient:0.55,diffuse:0.75,specular:0.05,roughness:0.9},lightposition:{x:-1e4,y:-1e4,z:2e4}};}
+function cyl(c,r,z0,z1,color){const xs=[],ys=[],zs=[],n=60;
+  for(let q=0;q<4;q++){const z=z0+(z1-z0)*q/3;for(let i=0;i<n;i++){const a=2*Math.PI*i/(n-1);xs.push(c[0]+r*Math.cos(a));ys.push(c[1]+r*Math.sin(a));zs.push(z)}xs.push(null);ys.push(null);zs.push(null)}
+  for(let i=0;i<16;i++){const a=2*Math.PI*i/16;xs.push(c[0]+r*Math.cos(a),c[0]+r*Math.cos(a),null);ys.push(c[1]+r*Math.sin(a),c[1]+r*Math.sin(a),null);zs.push(z0,z1,null)}
+  return {type:'scatter3d',mode:'lines',x:xs,y:ys,z:zs,line:{color:color,width:3},hoverinfo:'skip',connectgaps:false};}
+function sph(c,r,color){const n=24,m=13,X=[],Y=[],Z=[];
+  for(let j=0;j<m;j++){const v=Math.PI*j/(m-1),rx=[],ry=[],rz=[];for(let i=0;i<n;i++){const u=2*Math.PI*i/(n-1);rx.push(c[0]+r*Math.cos(u)*Math.sin(v));ry.push(c[1]+r*Math.sin(u)*Math.sin(v));rz.push(c[2]+r*Math.cos(v))}X.push(rx);Y.push(ry);Z.push(rz)}
+  return {type:'surface',x:X,y:Y,z:Z,surfacecolor:Z.map(r=>r.map(()=>0)),colorscale:[[0,color],[1,color]],showscale:false,hoverinfo:'skip',lighting:{ambient:0.6,diffuse:0.6}};}
+function pts(P,i){return P.map(p=>p[i])}
+function staticTraces(d){const tr=[terrain(d)];
+  if(d.nfz)tr.push(cyl(d.nfz.c,d.nfz.r,0,d.zcap,HAZ));
+  const C=d.ctrl,P=d.route;
+  tr.push({type:'scatter3d',mode:'lines',x:pts(C,0),y:pts(C,1),z:pts(C,2),line:{color:INK2,width:3,dash:'dash'},hoverinfo:'skip'});
+  tr.push({type:'scatter3d',mode:'lines',x:pts(P,0),y:pts(P,1),z:pts(P,2),line:{color:INK,width:8},hoverinfo:'skip'});
+  const mid=C.slice(1,-1);
+  tr.push({type:'scatter3d',mode:'markers',x:pts(mid,0),y:pts(mid,1),z:pts(mid,2),marker:{size:5,color:'#fff',line:{color:INK,width:2}},hoverinfo:'skip'});
+  tr.push({type:'scatter3d',mode:'markers',x:[C[0][0],C[C.length-1][0]],y:[C[0][1],C[C.length-1][1]],z:[C[0][2],C[C.length-1][2]],marker:{size:6,color:['#fff',INK],symbol:['circle','square'],line:{color:INK,width:2}},hoverinfo:'skip'});
+  return tr;}
+function dynTraces(d){const tr=[terrain(d)];
+  for(const h of d.severity[sev][k]){const col=h.w?WX:HAZ;tr.push(h.s==='sphere'?sph(h.c,h.r,col):cyl(h.c,h.r,h.z0,h.z1,col))}
+  const s=d.start,g=d.goal;
+  tr.push({type:'scatter3d',mode:'lines',x:[s[0],s[0],null,g[0],g[0]],y:[s[1],s[1],null,g[1],g[1]],z:[d.ground_start,s[2],null,d.ground_goal,g[2]],line:{color:INK,width:3,dash:'dot'},hoverinfo:'skip',connectgaps:false});
+  tr.push({type:'scatter3d',mode:'markers',x:[s[0],g[0]],y:[s[1],g[1]],z:[s[2],g[2]],marker:{size:6,color:['#fff',INK],symbol:['circle','square'],line:{color:INK,width:2}},hoverinfo:'skip'});
+  return tr;}
+function layout(zcap,rev){const ax=(txt,lo,hi)=>({range:[lo,hi],title:{text:txt,font:{size:12}},showbackground:false,gridcolor:'#e3e3e3',zeroline:false,nticks:4,tickfont:{size:11}});
+  return {margin:{l:0,r:0,t:0,b:0},paper_bgcolor:'#fff',showlegend:false,uirevision:rev,
+    scene:{xaxis:ax('x (m)',1,200),yaxis:ax('y (m)',1,200),zaxis:ax('z (m)',0,zcap),
+      aspectmode:'manual',aspectratio:{x:1,y:1,z:0.6},camera:{eye:{x:1.0,y:-1.08,z:0.8},center:{x:0,y:0,z:-0.12}}}};}
+function draw(){const v=sel.value,isDyn=v[0]==='d';dyn.hidden=!isDyn;
+  const name=isDyn?'dynamic_'+v.slice(1):'static_'+String(v.slice(1)).padStart(2,'0');
+  load(name).then(d=>{msg.style.display='none';
+    let tr;
+    if(isDyn){tr=dynTraces(d);const n=d.severity[sev][k].length;
+      info.textContent=NAMES[d.terrain]+' terrain, '+{lo:'low',md:'medium',hi:'high'}[sev]+' severity: '+n+' hazard'+(n===1?'':'s')+' active at '+(10*k)+' s. Start and goal have vertical take-off and landing legs.';}
+    else{tr=staticTraces(d);info.textContent='Map '+d.id+', '+d.name+': '+d.D+' decision variables, ceiling '+d.ceiling+' m. The black curve is the common feasible starting route.';}
+    Plotly.react(el,tr,layout(d.zcap,v),{displaylogo:false,responsive:true,modeBarButtonsToRemove:['toImage','resetCameraLastSave3d']});
+  }).catch(()=>{msg.style.display='grid';msg.textContent='The 3-D data could not be loaded. Open this page from a web server (for example GitHub Pages, or run "python3 -m http.server" in the docs folder) rather than as a local file.';});}
+sel.addEventListener('change',draw);
+document.querySelectorAll('#sev3d button').forEach(b=>b.addEventListener('click',()=>{sev=b.dataset.v;document.querySelectorAll('#sev3d button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));
+slider.addEventListener('input',()=>{k=+slider.value;tval.textContent=(10*k)+' s';draw()});
+if(window.Plotly)draw();else{msg.textContent='The 3-D viewer needs an internet connection to load its plotting library.';}
+}
+</script>
 </body>
 </html>
