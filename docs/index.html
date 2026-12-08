@@ -50,8 +50,8 @@ nav a{color:#dce7f5;text-decoration:none;font-size:15px;padding:12px 0}
 nav a:hover,nav a:focus-visible{color:#fff;box-shadow:inset 0 -3px var(--haz)}
 @media(max-width:760px){nav .links{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:18px;width:100%;padding-bottom:4px}nav a{flex:none;padding:6px 0}}
 </style>
-<div class="draft">Proposed competition for IEEE CEC 2027, not yet accepted. Rules and dates may change.</div>
-<nav aria-label="Sections"><div class="wrap"><b>UAV-CEC 2027</b><span class="links"><a href="#explore">3-D view</a><a href="#tracks">Tracks</a><a href="#problems">Problems</a><a href="#difficulty">Difficulty</a><a href="#evaluation">Evaluation</a><a href="#participate">Participate</a><a href="#dates">Dates</a><a href="#organizers">Organizers</a><a href="https://github.com/daisondarlan/UAV-CEC2027">Code</a><a href="https://github.com/daisondarlan/UAV-CEC2027/blob/main/docs/RULES.md">Rules</a></span></div></nav>
+<div class="draft">Proposed competition for IEEE CEC 2027. Rules and dates are provisional until acceptance and launch.</div>
+<nav aria-label="Sections"><div class="wrap"><b>UAV-CEC 2027</b><span class="links"><a href="#explore">3-D view</a><a href="#tracks">Tracks</a><a href="#problems">Problems</a><a href="#difficulty">Challenges</a><a href="#evaluation">Evaluation</a><a href="#participate">Participate</a><a href="#dates">Timeline</a><a href="#organizers">Organizers</a><a href="https://github.com/daisondarlan/UAV-CEC2027">Code</a><a href="https://github.com/daisondarlan/UAV-CEC2027/blob/main/docs/RULES.md">Rules</a></span></div></nav>
 
 <style>
 .hero{background:var(--sky);color:#fff;padding-bottom:0}
@@ -77,11 +77,11 @@ nav a:hover,nav a:focus-visible{color:#fff;box-shadow:inset 0 -3px var(--haz)}
     <div>
       <div style="color:#ffb27a;font-weight:600">IEEE Congress on Evolutionary Computation 2027 · proposed competition</div>
       <h1>Multiobjective Optimization for UAV Path Planning</h1>
-      <p class="lead">Constrained multiobjective test problems in which each solution is a three-dimensional flight route for an unmanned aerial vehicle (UAV). In Track A, algorithms approximate the Pareto front of 14 static maps. In Track B, air traffic, weather cells and restricted areas change the problem during the run, and algorithms must maintain a good approximation as it changes. No knowledge of UAVs is required.</p>
+      <p class="lead">This competition examines how effectively optimization algorithms find feasible solutions, approximate Pareto fronts and adapt to environmental changes. The benchmark comprises 41 constrained multiobjective optimization problems based on three-dimensional unmanned aerial vehicle (UAV) path planning, divided into static and dynamic tracks. Participants may enter either or both tracks, and specialized knowledge of UAV path planning is not required.</p>
       <p class="cta"><a class="btn" href="https://github.com/daisondarlan/UAV-CEC2027">Get the package</a><a class="btn ghost" href="https://github.com/daisondarlan/UAV-CEC2027/blob/main/docs/RULES.md">Read the rules</a></p>
     </div>
     <div class="facts" aria-label="Key figures">
-      <div><span class="num">2</span><span>tracks, ranked separately</span></div>
+      <div><span class="num">2</span><span>tracks, ranked independently</span></div>
       <div><span class="num">41</span><span>instances (14 + 27)</span></div>
       <div><span class="num">9–27</span><span>real decision variables</span></div>
       <div><span class="num">2–3</span><span>objectives</span></div>
@@ -90,8 +90,8 @@ nav a:hover,nav a:focus-visible{color:#fff;box-shadow:inset 0 -3px var(--haz)}
     </div>
   </div>
   <div class="pic">
-    <img src="assets/hero.png" width="2200" height="1040" alt="Two 3-D scenes. Left: a route curving between tall city buildings past a cylindrical no-fly zone. Right: a suburban airspace with a weather cell, a restricted column and two aircraft-sized hazards above the houses.">
-    <div class="labels"><div><b>Track A · static</b>A route is a 3-D B-spline defined by a few control points. It must clear the buildings, stay below the ceiling and avoid the no-fly zone.</div><div><b>Track B · dynamic</b>Hazards are 3-D volumes that move, appear and grow. Orange volumes are hard constraints, and the blue weather cell only increases the flight risk.</div></div>
+    <img src="assets/hero.png" width="2200" height="1040" alt="Two 3-D scenes. Left: a flight path curving between tall city buildings past a cylindrical no-fly zone. Right: a suburban airspace with a weather cell, a restricted column and two aircraft-sized hazards above the houses.">
+    <div class="labels"><div><b>Track A · static</b>A flight path is defined by spline control points. It must clear buildings, remain below the altitude ceiling and avoid restricted airspace.</div><div><b>Track B · dynamic</b>Hazards are represented as three-dimensional volumes that can move, appear or change size. Orange hazards affect feasibility and flight risk, whereas the blue weather cell affects only flight risk.</div></div>
   </div>
 </div></header>
 
@@ -126,14 +126,14 @@ nav a:hover,nav a:focus-visible{color:#fff;box-shadow:inset 0 -3px var(--haz)}
 @media(max-width:860px){.viewer{grid-template-columns:1fr}}
 </style>
 <section class="band" id="explore"><div class="wrap">
-  <h2>The problems are three-dimensional</h2>
-  <p>Each route is a curve in three-dimensional space. It must stay above terrain and buildings, below an altitude ceiling and outside no-fly zones, which extend from the ground upwards. In Track B the hazards are also 3-D volumes, and they move, appear and grow over time. Select an instance below; drag to rotate the view and scroll to zoom.</p>
+  <h2>Explore the benchmark problems</h2>
+  <p>Each candidate solution represents a three-dimensional flight path subject to terrain clearance, altitude limits and other flight constraints. In the static problems, no-fly zones extend from the ground to above the altitude ceiling. In the dynamic problems, hazards can move or change over time. Select an instance below, drag to rotate the view and scroll to zoom.</p>
   <div class="viewer">
     <div class="stage"><div id="plot3d" role="img" aria-label="Interactive 3-D view of the selected instance"></div><div class="msg" id="msg3d">Loading the 3-D view…</div></div>
     <div class="panel">
       <label for="inst3d">Instance</label>
       <select id="inst3d">
-        <optgroup label="Track A: static (anchor route shown)">
+        <optgroup label="Track A: static (anchor shown)">
           <option value="s1">1 · City 100</option><option value="s2" selected>2 · City 100, no-fly zone</option><option value="s3">3 · City 150</option><option value="s4">4 · City 70, no-fly zone</option>
           <option value="s5">5 · Mountain 100</option><option value="s6">6 · Mountain 100, central no-fly zone</option><option value="s7">7 · Mountain 100, offset no-fly zone</option><option value="s8">8 · Mountain 200</option><option value="s9">9 · Mountain 200, central no-fly zone</option><option value="s10">10 · Mountain 200, offset no-fly zone</option>
           <option value="s11">11 · Suburban 110, no-fly zone</option><option value="s12">12 · Suburban 120</option><option value="s13">13 · Suburban 180</option><option value="s14">14 · Suburban 80, no-fly zone</option>
@@ -150,35 +150,35 @@ nav a:hover,nav a:focus-visible{color:#fff;box-shadow:inset 0 -3px var(--haz)}
       </div>
       <p class="info" id="info3d"></p>
       <ul class="key">
-        <li><i style="border-color:#111"></i>Route (Track A anchor)</li>
+        <li><i style="border-color:#111"></i>Flight path (Track A anchor)</li>
         <li><i style="border-color:#d55e00"></i>No-fly zone or hard hazard</li>
         <li><i style="border-color:#56b4e9"></i>Weather cell (risk only)</li>
       </ul>
     </div>
   </div>
-  <p class="cap">Heights are shown as block maxima on a 2 m grid and capped slightly above the ceiling. The vertical scale differs between terrains, so spheres may appear flattened on the mountain maps. For Track B the hazards are shown at the selected departure time, whereas the evaluator uses the time at which the UAV reaches each point of the route.</p>
+  <p class="cap">Heights are shown as block maxima on a 2 m grid and capped slightly above the ceiling. The vertical scale differs between terrains, so spheres may appear flattened on the mountain maps. For Track B, the hazards are displayed at the selected departure time, whereas the evaluator accounts for the hazards at the time the UAV reaches each sampled point along its flight path.</p>
 </div></section>
 
 <section class="band" id="tracks"><div class="wrap">
   <h2>Competition tracks</h2>
-  <p>Both tracks use the same encoding and the same two route objectives, route length and mean altitude. Participants may enter one or both tracks. The tracks are ranked separately.</p>
+  <p>Both tracks represent flight paths using clamped cubic B-splines and minimize path length and mean flight altitude. The dynamic track introduces additional decision variables for take-off and landing, together with a third objective representing flight risk. Participants may enter one or both tracks, which are ranked independently.</p>
   <div class="cols">
     <div class="card"><h3>Track A: Static</h3><dl>
       <dt>Instances</dt><dd>14 maps: 4 city, 6 mountain, 4 suburban</dd>
       <dt>Variables</dt><dd>9 to 27 real values (control-point coordinates)</dd>
-      <dt>Objectives</dt><dd>Route length, mean altitude</dd>
+      <dt>Objectives</dt><dd>Path length, mean flight altitude</dd>
       <dt>Constraints</dt><dd>Clearance, ceiling, no-fly zone, turning, climbing</dd>
-      <dt>Budget</dt><dd>Exactly 10,000 evaluations per run</dd>
-      <dt>You report</dt><dd>One final set of at most 96 evaluated solutions</dd>
-      <dt>Score</dt><dd>Hypervolume as a fraction of an empirical reference front</dd></dl></div>
+      <dt>Budget</dt><dd>Exactly 10,000 function evaluations per run</dd>
+      <dt>You report</dt><dd>One final set of at most 96 distinct decision vectors evaluated earlier in the same run</dd>
+      <dt>Score</dt><dd>Ratio of reported hypervolume to empirical reference-front hypervolume</dd></dl></div>
     <div class="card"><h3>Track B: Dynamic (DYNUAV)</h3><dl>
       <dt>Instances</dt><dd>27: 3 terrains × 3 severities × 3 change frequencies</dd>
-      <dt>Variables</dt><dd>23 real values</dd>
-      <dt>Objectives</dt><dd>Route length, mean altitude, flight risk</dd>
+      <dt>Variables</dt><dd>23 real values (7 control points, take-off and landing altitudes)</dd>
+      <dt>Objectives</dt><dd>Path length, mean flight altitude, flight risk</dd>
       <dt>Constraints</dt><dd>Clearance, ceiling, hard hazards, turning, climbing</dd>
-      <dt>Budget</dt><dd>115,200 / 57,600 / 23,040 evaluations (slow / medium / fast change)</dd>
-      <dt>You report</dt><dd>Your current set of at most 96 evaluated solutions, whenever it changes</dd>
-      <dt>Score</dt><dd>Mean of 60 checkpoint scores, 1/(1 + normalized IGD<sup>+</sup>)</dd></dl></div>
+      <dt>Budget</dt><dd>At most 115,200 / 57,600 / 23,040 function evaluations (slow / medium / fast change)</dd>
+      <dt>You report</dt><dd>The current set of at most 96 distinct decision vectors evaluated earlier in the same run, whenever it changes</dd>
+      <dt>Score</dt><dd>Mean of 60 checkpoint scores derived from normalized IGD<sup>+</sup></dd></dl></div>
   </div>
 </div></section>
 
@@ -189,50 +189,55 @@ nav a:hover,nav a:focus-visible{color:#fff;box-shadow:inset 0 -3px var(--haz)}
 @media(max-width:860px){.split,.split.flip{grid-template-columns:1fr}.split.flip>.sheetbox{order:2}}
 </style>
 <section class="band tint" id="problems"><div class="wrap">
-  <h2>A solution is a route</h2>
+  <h2>From decision variables to flight paths</h2>
   <div class="split">
     <div>
-      <p>The start and goal of each route are fixed. The algorithm places a few control points in three-dimensional space, and the route is the clamped cubic B-spline defined by them. The decision vector contains their coordinates, <i>x</i> = (x<sub>1</sub>, y<sub>1</sub>, z<sub>1</sub>, …), within box bounds. A change in one control point changes the route only near that point.</p>
-      <p>Short routes usually climb over obstacles, whereas low routes go around them, so route length and mean altitude are conflicting objectives. All constraints are scaled inequalities <i>c<sub>j</sub></i>(<i>x</i>) ≤ 0, and any constraint-handling technique may be used.</p>
-      <p>Randomly sampled routes are rarely feasible. Each static map is therefore provided with a common feasible starting solution, called the <em>anchor</em>. Its use is optional, and its evaluation counts as one function evaluation.</p>
+      <p>In the static formulation, the start and goal positions are fixed. The coordinates of the intermediate control points constitute the decision variables, <i>x</i> = (x<sub>1</sub>, y<sub>1</sub>, z<sub>1</sub>, …), within box bounds. Together with the endpoints, these points define a clamped cubic B-spline. The local support of the spline means that changing a control point affects only a portion of the flight path. The dynamic formulation additionally includes two variables specifying the altitudes at the end of take-off and the beginning of landing.</p>
+      <p>Shorter flight paths may require higher altitudes to clear obstacles, whereas lower flight paths may require detours. This introduces a trade-off between path length and mean flight altitude. All constraints are scaled inequalities <i>c<sub>j</sub></i>(<i>x</i>) ≤ 0, and any constraint-handling method may be used.</p>
+      <p>Uniform sampling rarely produces feasible solutions on the static maps. Each instance therefore provides a common feasible starting solution, referred to as the <em>anchor</em>. Its use is optional, and evaluating it counts as one function evaluation.</p>
     </div>
-    <figure class="sheetbox" style="margin:0"><div class="sheet"><img src="assets/fig01_decision_to_objectives.png" width="1386" height="495" alt="Three panels: control points and route on a map; altitude profile along the route above the obstacles and below the ceiling; the anchor's objective vector far above the reference front."></div>
-    <figcaption class="cap">Static map 2. (a) Control points and the route. (b) The route must stay 5 m above obstacles and below the 120 m ceiling. (c) The anchor (star) is feasible but far from the reference front (grey).</figcaption></figure>
+    <figure class="sheetbox" style="margin:0"><div class="sheet"><img src="assets/fig01_decision_to_objectives.png" width="1386" height="495" alt="Three panels: control points and flight path on a map; altitude profile along the flight path above the obstacles and below the ceiling; the anchor's objective vector far above the empirical reference front."></div>
+    <figcaption class="cap">Static map 2. (a) Control points and the flight path. (b) The flight path must stay 5 m above obstacles and below the 120 m ceiling. (c) The anchor (star) is feasible but far from the empirical reference front (grey).</figcaption></figure>
   </div>
 
-  <h3>Track A: 14 static maps</h3>
-  <p>City maps contain buildings of different heights, mountain maps contain smooth hills, and suburban maps contain low houses on gently rising ground. Eight maps contain a circular no-fly zone. The constraints are also checked between the sampled points of the route, so the evaluation is deterministic and no repair is applied.</p>
-  <div class="sheet"><img src="assets/fig02_static_suite.png" width="1386" height="825" alt="Fourteen small maps in three rows, city, mountain and suburban, each with its anchor route and any no-fly zone."></div>
-  <p class="cap">Obstacle heights (grey), no-fly zones (dashed orange) and the anchor route of each map. D is the number of variables.</p>
+  <h3>Track A: Static optimization</h3>
+  <p>The static track comprises 14 instances representing city, mountain and suburban environments. The maps contain buildings, hills and, in eight instances, circular no-fly zones.</p>
+  <p>The competition is based on the published static UAV benchmark, with several modifications to support consistent algorithm evaluation. These include deterministic constraint evaluation without randomized repair, conservative feasibility checks between sampled points, adjusted endpoint altitudes where necessary, and additional control points in instances 1 and 3. The competition formulation and evaluation protocol therefore differ from those of the original benchmark publication.</p>
+  <div class="sheet"><img src="assets/fig02_static_suite.png" width="1386" height="825" alt="Fourteen small maps in three rows, city, mountain and suburban, each with its anchor and any no-fly zone."></div>
+  <p class="cap">Obstacle heights (grey), no-fly zones (dashed orange) and the anchor of each map. D is the number of decision variables.</p>
 
-  <h3>Track B: 27 changing airspaces</h3>
-  <p>Each combination of terrain and severity defines a 120 s scenario that repeats periodically. The UAV can depart at 12 times, 10 s apart, and each departure time defines one state of the problem. The UAV flies at 5 m/s, and each point of the route is evaluated against the hazards at the time the UAV reaches it. Higher severity adds air traffic: the scenarios contain 6 to 8 hazards in the city, 5 to 7 in the suburban terrain and 2 to 4 in the mountains.</p>
+  <h3>Track B: Dynamic optimization (DYNUAV)</h3>
+  <p>The dynamic track comprises 27 instances obtained by combining three terrain types, three severity levels and three change frequencies. Each terrain–severity combination defines a periodic 120-second scenario with 12 possible departure times, spaced 10 seconds apart. Each departure time corresponds to a physical state of the optimization problem.</p>
+  <p>At a flight speed of 5 m/s, exposure to hazards is evaluated at the time the UAV reaches each sampled point along its flight path. Hard hazards affect both feasibility and flight risk, whereas weather cells contribute to flight risk but are not hard constraints. Higher severity adds air traffic: the scenarios contain 6 to 8 hazards in the city, 5 to 7 in the suburban terrain and 2 to 4 in the mountains. The change frequency determines the number of function evaluations available in each state, rather than altering the underlying physical scenario.</p>
   <div class="sheet"><img src="assets/fig03_dynamic_suite.png" width="1386" height="1001" alt="Twelve maps: three terrains at departure times 0, 30, 60 and 90 seconds, with moving hazard footprints."></div>
   <p class="cap">Medium severity at four departure times. Solid orange: hard hazards (constraint and risk). Dashed blue: weather (risk only). Thin lines: hazard movement over the previous 30 s. Vertical extent is not shown.</p>
 </div></section>
 
 <section class="band" id="difficulty"><div class="wrap">
-  <h2>Problem characteristics</h2>
-  <p>Both tracks were analysed empirically before the competition was proposed. The analyses are based on samples obtained with particular search operators. They indicate where the difficulties lie but do not identify the true Pareto fronts.</p>
+  <h2>Optimization challenges</h2>
+  <p>The benchmark problems present different combinations of optimization difficulties. In the static problems, interactions between geometric constraints can make it difficult to maintain feasibility while exploring objective trade-offs. In the dynamic problems, previously feasible solutions may become infeasible following environmental changes.</p>
+  <p>The following empirical analyses illustrate how these challenges vary across the benchmark instances. The results are based on finite samples and particular search operators and do not establish the true Pareto fronts or the global structure of the feasible regions.</p>
   <div class="split flip">
-    <figure class="sheetbox" style="margin:0"><div class="sheet"><img src="assets/fig04_static_fronts.png" width="1386" height="869" alt="Fourteen scatter plots of route length against mean altitude, one per static map, several with gaps."></div>
+    <figure class="sheetbox" style="margin:0"><div class="sheet"><img src="assets/fig04_static_fronts.png" width="1386" height="869" alt="Fourteen scatter plots of path length against mean flight altitude, one per static map, several with gaps."></div>
     <figcaption class="cap">Empirical reference fronts of the 14 static maps: 1,894 nondominated points from 1.6 million evaluations of three complementary search methods.</figcaption></figure>
     <div>
       <h3 style="margin-top:0">Static track</h3>
-      <p>The reference fronts differ in shape. Some are smooth, some have a knee, and several contain gaps where the reference search found no feasible solution between two parts of the front.</p>
-      <p>In 28 test runs, NSGA-II initialized with the anchor found a solution dominating it within 1,000 evaluations. Progress along the front is more difficult. Around good solutions, only 12.7% of small Gaussian perturbations (0.5% of the variable range) remain feasible, and at a step size of 2% only 0.5% of the perturbations are both feasible and conflicting, that is, improve one objective while worsening the other.</p>
+      <p>The empirical reference fronts vary in shape, including smooth regions, knees and gaps. These gaps indicate regions in which the reference search found no feasible solutions connecting different portions of the front. They do not establish that the true Pareto fronts are disconnected.</p>
+      <p>In all 28 test runs, NSGA-II initialized with the anchor found a solution dominating it within 1,000 function evaluations. However, around the anchor and selected reference-front solutions, only 12.7% of Gaussian perturbations with a standard deviation of 0.5% of the variable range preserved feasibility. At a standard deviation of 2%, only approximately 0.5% of perturbations were feasible and improved one objective while worsening the other.</p>
+      <p>These observations suggest that maintaining feasibility while exploring objective trade-offs may remain challenging, even when a feasible initial solution is available.</p>
     </div>
   </div>
   <div class="split" style="margin-top:28px">
     <div>
       <h3 style="margin-top:0">Dynamic track</h3>
-      <p><b>City:</b> feasibility is the main difficulty. Of 20 local searches, 13 reach a feasible route at low severity and 7 at high severity.</p>
-      <p><b>Suburban:</b> feasible routes are easy to find, but in the worst change of state 42% (medium severity) and 62.5% (high severity) of the reference routes become infeasible.</p>
-      <p><b>Mountain:</b> nearly static at low and medium severity. At high severity the front moves more than in any other scenario.</p>
+      <p><b>City:</b> Finding feasible solutions is challenging for the tested search methods. The median number of successful feasibility-first local searches across the 12 states was 13 out of 20 at low and medium severity, and 7 at high severity.</p>
+      <p><b>Suburban:</b> Feasible solutions were readily found by the tested searches. However, in the worst environmental transition, 42% and 62.5% of the reference solutions became infeasible at medium and high severity, respectively.</p>
+      <p><b>Mountain:</b> The empirical reference fronts change relatively little at low and medium severity. At high severity, the changes are substantially larger, and none of the reference solutions remained feasible in the worst environmental transition.</p>
     </div>
-    <figure class="sheetbox" style="margin:0"><div class="sheet"><img src="assets/fig06_dynamic_landscape.png" width="1386" height="484" alt="Three line charts by severity for city, suburban and mountain: feasible local searches, routes surviving a change, and front movement."></div>
-    <figcaption class="cap">(a) Local searches that end feasible (of 20). (b) Reference routes still feasible after the worst change of state. (c) Movement of the front between consecutive states (IGD<sup>+</sup>).</figcaption></figure>
+    <figure class="sheetbox" style="margin:0"><div class="sheet"><img src="assets/fig06_dynamic_landscape.png" width="1386" height="484" alt="Three line charts by severity for city, suburban and mountain: feasible local searches, reference solutions remaining feasible after a change, and front movement."></div>
+    <figcaption class="cap">(a) Feasibility-first local searches that end feasible (of 20), median over the 12 states. (b) Reference solutions still feasible after the worst environmental transition. (c) Change of the empirical reference front between consecutive states (normalized IGD<sup>+</sup>).</figcaption></figure>
   </div>
+  <p style="margin-top:24px">Together, these instances allow the competition to investigate feasibility attainment, feasibility preservation, convergence, diversity and adaptation under different environmental conditions. Scenarios with relatively small environmental changes also make it possible to examine whether adaptation mechanisms introduce unnecessary computational costs.</p>
 </div></section>
 
 <style>
@@ -243,30 +248,33 @@ nav a:hover,nav a:focus-visible{color:#fff;box-shadow:inset 0 -3px var(--haz)}
 @media(max-width:760px){.rules{grid-template-columns:1fr}}
 </style>
 <section class="band tint" id="evaluation"><div class="wrap">
-  <h2>Evaluation criteria</h2>
+  <h2>Evaluation and ranking</h2>
   <div class="rules">
-    <div><b>Function evaluations</b><p>Each evaluated solution counts as one function evaluation, including re-evaluations and the anchor. The population size, operators and constraint handling are chosen by the participant.</p></div>
-    <div><b>Reported solutions</b><p>The algorithm reports at most 96 distinct solutions that it has evaluated. The organizers re-evaluate them independently, and the score is not available to the algorithm during the run.</p></div>
-    <div><b>Changes in Track B</b><p>The state changes after a fixed number of evaluations rather than generations, so every algorithm encounters each change at the same point of its run.</p></div>
+    <div><b>Function evaluations</b><p>Each evaluated solution counts as one function evaluation (FE), including repeated evaluations and evaluation of the static anchor. Participants may choose their population size, variation operators, constraint-handling method and archiving strategy.</p></div>
+    <div><b>Reported solutions</b><p>Each report contains at most 96 distinct decision vectors evaluated earlier in the same run. The organizers independently re-evaluate the reported solutions. Scores are not available to the algorithm during optimization.</p></div>
+    <div><b>Environmental changes</b><p>Environmental changes occur after a fixed number of evaluations rather than generations, giving algorithms the same evaluation budget between changes regardless of population size.</p></div>
   </div>
   <div class="split">
     <div>
       <h3 style="margin-top:0">Track A score</h3>
-      <p>The run score is the hypervolume of the feasible nondominated reported solutions divided by the hypervolume of the reference front, after normalization. The reference point is chosen so that the hypervolume box always contains the anchor. Every report that improves on the anchor therefore receives a positive score, and a report that improves on the reference front can score above 1.</p>
+      <p>The run score is the ratio of the hypervolume of the feasible nondominated reported solutions to that of the empirical reference front. Both sets are normalized using the ideal point and objective-wise ranges of the reference front.</p>
+      <p>The hypervolume reference point is chosen to include the anchor, so a feasible report that improves on the anchor receives a positive score. A reported approximation attaining a larger hypervolume than the empirical reference front receives a score greater than one.</p>
     </div>
-    <figure class="sheetbox" style="margin:0"><div class="sheet"><img src="assets/fig08_static_scoring.png" width="1386" height="539" alt="Two plots in normalized objective space showing the reference front area in grey and an example entry's area in colour, with scores 0.244 and 0.290."></div>
-    <figcaption class="cap">Example NSGA-II runs of 10,000 evaluations on maps 2 and 11. The score is the coloured area divided by the grey area.</figcaption></figure>
+    <figure class="sheetbox" style="margin:0"><div class="sheet"><img src="assets/fig08_static_scoring.png" width="1386" height="539" alt="Two plots in normalized objective space showing the empirical reference front area in grey and an example entry's area in color, with scores 0.244 and 0.290."></div>
+    <figcaption class="cap">Example NSGA-II runs of 10,000 function evaluations on maps 2 and 11. The score is the colored area divided by the grey area.</figcaption></figure>
   </div>
   <div class="split flip" style="margin-top:28px">
     <figure class="sheetbox" style="margin:0"><div class="sheet"><img src="assets/fig09_dynamic_clock.png" width="1386" height="704" alt="Timeline of 24 states with the second cycle scored at five checkpoints per state; below, checkpoint scores of an example baseline on three instances."></div>
     <figcaption class="cap">(a) Warm-up cycle and scored cycle. (b) Checkpoint scores of the example baseline on the three medium-severity, fast-change instances.</figcaption></figure>
     <div>
       <h3 style="margin-top:0">Track B score</h3>
-      <p>A run covers two cycles of the 12 states. The first cycle is a warm-up and is not scored. In the second cycle, each state has checkpoints at 0%, 25%, 50%, 75% and 100% of its evaluations. At each checkpoint, the latest report is scored as 1/(1 + <i>d</i>), where <i>d</i> is the normalized IGD<sup>+</sup> to the reference front of that state, or as 0 if it contains no feasible solution. The run score is the mean of the 60 checkpoint scores, so quick recovery after a change is rewarded.</p>
+      <p>The full evaluation schedule comprises two cycles of 12 environmental states. The first cycle serves as a warm-up and is not scored. During the second cycle, each state has five checkpoints, at 0%, 25%, 50%, 75% and 100% of its evaluation budget.</p>
+      <p>At each checkpoint, the most recent reported solution set is independently re-evaluated in the corresponding state. The checkpoint score is 1/(1 + <i>d</i>), where <i>d</i> denotes IGD<sup>+</sup> after normalization using the empirical reference front of that state. The checkpoint score is therefore bounded between zero and one. A checkpoint without a feasible reported solution receives zero.</p>
+      <p>The run score is the arithmetic mean of all 60 checkpoint scores, accounting for both approximation quality and recovery following environmental changes. At a boundary between two scored states, the same report is evaluated separately in both states. Early termination must be declared using <code>Problem.DeclareStop()</code>, and all checkpoints strictly after the declared termination receive zero.</p>
     </div>
   </div>
   <h3>Ranking</h3>
-  <p>Each track is ranked by the mean score over all its instances and 10 runs per instance, with a common list of seeds fixed before the competition starts. All instances have equal weight. The organizers run every entry with fixed versions of the evaluator and the reference fronts.</p>
+  <p>Each entry is evaluated over ten independent runs per instance using a common list of random seeds. All instances receive equal weight in the final track score. The two tracks are ranked independently, and all official evaluations are conducted by the organizers using fixed versions of the evaluators and reference data.</p>
 </div></section>
 
 <style>
@@ -282,18 +290,18 @@ pre{background:var(--sky2);border:1px solid var(--line);border-radius:6px;paddin
 @media(max-width:520px){.steps{grid-template-columns:1fr}}
 </style>
 <section class="band" id="participate"><div class="wrap">
-  <h2>Participation</h2>
+  <h2>How to participate</h2>
   <ol class="steps">
-    <li><b>Install</b>Install MATLAB and PlatEMO at the fixed version, then download the <a href="https://github.com/daisondarlan/UAV-CEC2027">competition package</a> and run <code>setupUAVCEC</code>.</li>
-    <li><b>Adapt your algorithm</b>Start from the template for your track in <code>templates/</code>, a PlatEMO algorithm that respects the budget and reports its solutions.</li>
-    <li><b>Test</b>Run your algorithm and the scorer on a few instances to check the interface and the run time.</li>
-    <li><b>Submit</b>Submit the source code, the configuration, a short description of the method and contact details by 31 May 2027.</li>
+    <li><b>Install</b>Install MATLAB and the specified version of PlatEMO, download the <a href="https://github.com/daisondarlan/UAV-CEC2027">competition package</a> and run the setup function <code>setupUAVCEC</code>.</li>
+    <li><b>Adapt your algorithm</b>Implement your method as a PlatEMO algorithm using the supplied template for your chosen track in <code>templates/</code>.</li>
+    <li><b>Test</b>Run your algorithm on representative instances and use the independent scoring functions to verify compatibility with the competition interface.</li>
+    <li><b>Submit</b>Submit runnable source code, installation instructions, algorithm configuration, details of tuning and external dependencies, a short method description and contact details by the <a href="#dates">submission deadline</a>.</li>
   </ol>
   <div class="split">
     <div>
       <h3 style="margin-top:0">Running the examples</h3>
-      <p>The package includes a budget-aware NSGA-II for Track A and an NSGA-II that re-evaluates its population after each change for Track B. They illustrate the interface and are not intended as recommended methods.</p>
-      <p>A static run uses 10,000 evaluations, and the dynamic example below uses 23,040 (medium severity, fast changes). The scorers can be used to check completed runs.</p>
+      <p>The package includes two NSGA-II variants that illustrate the counted evaluation and reporting interface. The static variant respects the fixed evaluation budget, while the dynamic variant re-evaluates its population following environmental changes. These examples are provided to assist implementation and are not intended as recommended or tuned methods.</p>
+      <p>A static run uses 10,000 function evaluations, and the dynamic example below uses 23,040 (medium severity, fast changes). The scoring functions can be used to check completed runs.</p>
     </div>
     <pre><code>setupUAVCEC('/path/to/PlatEMO')   % folder with platemo.m
 seed = 20261205;
@@ -308,14 +316,27 @@ Q = staticCECScore(S, ref, hash);
 S = cecRun('DNSGAIIReevalCEC', 2, 2, 3, 32, seed);
 [Q, T] = cecScore(S);</code></pre>
   </div>
+  <h3>Computational requirements</h3>
+  <p>The table gives the evaluation workload for one entry, with ten runs per instance.</p>
+  <div class="scroll" style="max-width:760px"><table>
+    <thead><tr><th></th><th class="r">Track A</th><th class="r">Track B</th></tr></thead>
+    <tbody>
+      <tr><td>Official runs per entry</td><td class="r">140</td><td class="r">270</td></tr>
+      <tr><td>Optimization FEs at full budget</td><td class="r">1,400,000</td><td class="r">17,625,600</td></tr>
+      <tr><td>Maximum independent scoring FEs</td><td class="r">13,440</td><td class="r">1,555,200</td></tr>
+      <tr><td>Estimated single-core evaluation time</td><td class="r" style="white-space:normal">approximately 0.7 h</td><td class="r" style="white-space:normal">approximately 34 h, including scoring</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">The time estimates are based on the supplied example algorithms. Actual times depend on the hardware and the algorithm used.</p>
   <div class="faq">
-    <h3>Questions</h3>
-    <details><summary>Is knowledge of UAVs required?</summary><p>No. Each instance is a real-valued problem with box bounds, two or three objectives and five inequality constraints. The figures on this page explain the structure of the problems; domain knowledge is not needed.</p></details>
-    <details><summary>Can I use Python?</summary><p>The official evaluator runs in MATLAB with PlatEMO. A full Python evaluator is not planned for this edition.</p></details>
-    <details><summary>Is the population size fixed?</summary><p>No. The population size is chosen by the participant. The budget is fixed in evaluations, and in Track B the changes occur after a fixed number of evaluations, so a larger population completes fewer generations per state.</p></details>
-    <details><summary>May I use the map geometry?</summary><p>Yes, to construct candidate routes. Objective and constraint values may not be computed outside the counted evaluation function, and precomputed route banks and learning across runs are not permitted.</p></details>
-    <details><summary>What if my algorithm finds no feasible route?</summary><p>The run is valid and keeps the score it achieved. A report without any feasible solution scores zero. Runs that exceed the budget or report solutions they did not evaluate are invalid.</p></details>
-    <details><summary>Can I enter both tracks?</summary><p>Yes, with the same algorithm or different ones. The two tracks are ranked separately.</p></details>
+    <h3>Frequently asked questions</h3>
+    <details><summary>Is knowledge of UAV path planning required?</summary><p>No. Each instance is a real-valued problem with box bounds, two or three objectives and five inequality constraints. The figures on this page explain the structure of the problems, and specialized knowledge of UAV path planning is not required.</p></details>
+    <details><summary>Can I use Python?</summary><p>MATLAB and PlatEMO constitute the official evaluation environment, and entries must run in it. A full Python evaluator is not planned for this edition.</p></details>
+    <details><summary>Is the population size fixed?</summary><p>No. The population size is chosen by the participant. The budget is fixed in function evaluations, and in Track B the environmental changes occur after a fixed number of evaluations, so a larger population completes fewer generations per state.</p></details>
+    <details><summary>May I use the map geometry?</summary><p>Yes, the public map geometry can be used to construct candidate solutions. Objective and constraint values must be obtained only through the counted evaluation interface. Precomputed banks of optimized flight paths and transfer of information between official runs are prohibited.</p></details>
+    <details><summary>What if my algorithm finds no feasible solution?</summary><p>Failure to find feasible solutions is not by itself grounds for invalidating a run. The run keeps the score it achieved, and a report without any feasible solution scores zero. Runs that exceed the budget or report decision vectors they did not evaluate are invalid.</p></details>
+    <details><summary>Can I enter both tracks?</summary><p>Yes. Participants may enter either or both tracks, with the same algorithm or different ones. The two tracks are ranked independently.</p></details>
+    <details><summary>Is Track A identical to the published static benchmark?</summary><p>No. The competition uses the 14 published maps, but with modifications to the representation and the evaluation protocol: deterministic, conservative constraint evaluation instead of randomized repair, adjusted start and goal altitudes where necessary, and more control points in instances 1 and 3.</p></details>
   </div>
 </div></section>
 
@@ -326,14 +347,14 @@ S = cecRun('DNSGAIIReevalCEC', 2, 2, 3, 32, seed);
 @media(max-width:760px){.dates{grid-template-columns:1fr}}
 </style>
 <section class="band tint" id="dates"><div class="wrap">
-  <h2>Key dates</h2>
+  <h2>Proposed competition timeline</h2>
   <div class="dates">
     <div><time>25 Jan 2027</time><span>Competition opens: package and rules released</span></div>
     <div><time>30 Apr 2027</time><span>Registration of intent</span></div>
     <div><time>31 May 2027</time><span>Code and configuration due</span></div>
     <div><time>25–28 Jul 2027</time><span>Results presented at IEEE CEC 2027</span></div>
   </div>
-  <p class="cap" style="margin-top:14px">Competition entry is separate from paper submission to the congress.</p>
+  <p class="cap" style="margin-top:14px">All dates are provisional until the competition is accepted. Competition entry is separate from paper submission to the congress.</p>
 </div></section>
 
 <style>
@@ -421,7 +442,7 @@ function draw(){const v=sel.value,isDyn=v[0]==='d';dyn.hidden=!isDyn;
     let tr;
     if(isDyn){tr=dynTraces(d);const n=d.severity[sev][k].length;
       info.textContent=NAMES[d.terrain]+' terrain, '+{lo:'low',md:'medium',hi:'high'}[sev]+' severity: '+n+' hazard'+(n===1?'':'s')+' active at '+(10*k)+' s. Start and goal have vertical take-off and landing legs.';}
-    else{tr=staticTraces(d);info.textContent='Map '+d.id+', '+d.name+': '+d.D+' decision variables, ceiling '+d.ceiling+' m. The black curve is the common feasible starting route.';}
+    else{tr=staticTraces(d);info.textContent='Map '+d.id+', '+d.name+': '+d.D+' decision variables, ceiling '+d.ceiling+' m. The black curve is the anchor, the common feasible starting solution.';}
     Plotly.react(el,tr,layout(d.zcap,v),{displaylogo:false,responsive:true,modeBarButtonsToRemove:['toImage','resetCameraLastSave3d']});
   }).catch(()=>{msg.style.display='grid';msg.textContent='The 3-D data could not be loaded. Open this page from a web server (for example GitHub Pages, or run "python3 -m http.server" in the docs folder) rather than as a local file.';});}
 sel.addEventListener('change',draw);
