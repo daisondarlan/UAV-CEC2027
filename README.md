@@ -67,14 +67,14 @@ setupUAVCEC('/path/to/PlatEMO')
 platemo()
 ```
 
-| GUI problem | Parameters | Notes |
-|---|---|---|
-| `UAVStatic` | `instance` (1–14), `anchor` (1 or 0) | The anchor is placed in the initial population by default. The empirical reference front is shown as black dots. The HV metric uses the Track A score formula (normalization and reference point of the competition) on the final population; IGD is PlatEMO's IGD to the reference front. |
-| `UAVDynamic` | `terrain`, `severity`, `frequency` (each 1–3) | PlatEMO's dynamic convention: the state changes every `taut` generations (50, 25 or 10 for slow, medium or fast changes). A full cycle of 12 states needs 12 × N × `taut` evaluations, so increase `maxFE` accordingly. |
+| GUI problem | Parameters | Budget (`maxFE`) | Metrics |
+|---|---|---|---|
+| `UAVStatic` | `instance` (1–14), `anchor` (1 or 0; places the anchor in the initial population) | Fixed at 10,000 | HV uses the Track A score formula (competition normalization, anchor-inclusive reference point). IGD is PlatEMO's IGD to the empirical reference front, which is drawn as black dots. |
+| `UAVDynamic` | `terrain`, `severity`, `frequency` (each 1–3) | Fixed at 24B: 115,200, 57,600 or 23,040 for slow, medium or fast changes | HV, IGD and IGD+ (`IGDp`) per state against that state's empirical reference front, after the competition normalization, averaged over the states. |
 
-The same problems can be run from the command line, for example `platemo('algorithm',@NSGAII,'problem',{@UAVStatic,7},'N',40,'maxFE',10000)`.
+As in the competition, the budget is set by the problem, and a different `maxFE` entered in the GUI is replaced (a note is printed in the command window). `UAVDynamic` also uses the competition clock: the state changes after every B = 4,800, 2,400 or 960 evaluations, independent of the population size. The same problems can be run from the command line without specifying `maxFE`, for example `platemo('algorithm',@NSGAII,'problem',{@UAVStatic,7},'N',40)` or `platemo('algorithm',@DNSGAII,'problem',{@UAVDynamic,2,2,3},'N',40)`.
 
-GUI runs are for exploration only. They do not enforce the exact Track A budget, do not collect reports, and in Track B the state changes per generation rather than after a fixed number of evaluations. They therefore do not give competition scores. Use `staticCECRun`/`staticCECScore` and `cecRun`/`cecScore` (see the quick start) to check an entry under the competition protocol.
+GUI runs are for exploration only. They do not collect reports, and the last generation may exceed the budget slightly. Their metric values are therefore not competition scores. Use `staticCECRun`/`staticCECScore` and `cecRun`/`cecScore` (see the quick start) to check an entry under the competition protocol. Some of PlatEMO's dynamic algorithms assume that feasible solutions are available when the environment changes; SGEA, for example, stops with an error when none is.
 
 ## Writing your algorithm
 

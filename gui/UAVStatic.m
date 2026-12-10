@@ -6,10 +6,12 @@ classdef UAVStatic < STATICUAVCEC
 %
 % This class makes the 14 static maps selectable in the PlatEMO GUI, so
 % that they can be explored with PlatEMO's own algorithms. It uses the
-% competition problem definition (STATICUAVCEC) unchanged. Two things
-% differ from official runs: the 10,000-evaluation budget is not enforced
-% exactly, and no report is collected. GUI results are therefore not
-% competition scores; use staticCECRun and staticCECScore for those.
+% competition problem definition (STATICUAVCEC) unchanged. As in the
+% competition, maxFE is fixed at 10,000; any other value entered for maxFE
+% is replaced. Two things differ from official runs: the last generation
+% may go past 10,000 evaluations, and no report is collected. GUI results
+% are therefore not competition scores; use staticCECRun and
+% staticCECScore for those.
 %
 % Uniformly sampled flight paths are rarely feasible, so by default the
 % first individual of the initial population is the anchor (the common
@@ -36,6 +38,10 @@ classdef UAVStatic < STATICUAVCEC
             [id,flag]=obj.ParameterSet(1,1);
             obj.parameter={id};                 % STATICUAVCEC reads only the map ID
             Setting@STATICUAVCEC(obj);
+            if obj.maxFE~=10000
+                UAVStatic.note('UAVStatic: maxFE is fixed at 10,000, as in the competition. The maxFE value entered is replaced.');
+            end
+            obj.maxFE=10000;
             obj.useAnchor=logical(flag);
             file=fullfile(fileparts(fileparts(which('STATICUAVCEC'))),'competition','reference','static_reference_v1.mat');
             B=load(file,'schema','references');
@@ -71,6 +77,15 @@ classdef UAVStatic < STATICUAVCEC
                 score=Q.score;
             else
                 score=CalMetric@STATICUAVCEC(obj,metName,Population);
+            end
+        end
+    end
+    methods(Static,Access=private)
+        function note(msg)
+            persistent shown
+            if isempty(shown)
+                fprintf('%s\n',msg);
+                shown=true;
             end
         end
     end
