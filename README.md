@@ -54,27 +54,52 @@ The arguments are `staticCECRun(algorithm, instance, populationSize, seed, refer
 
 ## Exploring the problems in the PlatEMO GUI
 
-The problems can also be selected in the PlatEMO GUI and solved with PlatEMO's own algorithms. To add them to the GUI's problem list, run once:
+The problems can also be selected in the PlatEMO GUI and solved with PlatEMO's own algorithms. This is intended for exploring the problems; GUI results are not competition scores.
+
+**Installation (once).** Run
 
 ```matlab
 installPlatEMOGUI('/path/to/PlatEMO')   % installPlatEMOGUI(..., 'remove') undoes it
 ```
 
-This copies two problems into `Problems/Multi-objective optimization/UAV-CEC2027` inside PlatEMO. Both use the competition problem definitions unchanged. Then, in each MATLAB session:
+This copies two problems, `UAVStatic` (Track A) and `UAVDynamic` (Track B), into `Problems/Multi-objective optimization/UAV-CEC2027` inside PlatEMO. Both use the competition problem definitions unchanged. Run it again after updating this package.
+
+**Starting the GUI (each MATLAB session).**
 
 ```matlab
 setupUAVCEC('/path/to/PlatEMO')
 platemo()
 ```
 
-| GUI problem | Parameters | Budget (`maxFE`) | Metrics |
-|---|---|---|---|
-| `UAVStatic` | `instance` (1–14), `anchor` (1 or 0; places the anchor in the initial population) | Fixed at 10,000 | HV uses the Track A score formula (competition normalization, anchor-inclusive reference point). IGD is PlatEMO's IGD to the empirical reference front, which is drawn as black dots. |
-| `UAVDynamic` | `terrain`, `severity`, `frequency` (each 1–3) | Fixed at 24B: 115,200, 57,600 or 23,040 for slow, medium or fast changes | HV, IGD and IGD+ (`IGDp`) per state against that state's empirical reference front, after the competition normalization, averaged over the states. |
+If the GUI was already open before an update, close it and run `clear classes` before these two lines.
 
-As in the competition, the budget is set by the problem, and a different `maxFE` entered in the GUI is replaced (a note is printed in the command window). `UAVDynamic` also uses the competition clock: the state changes after every B = 4,800, 2,400 or 960 evaluations, independent of the population size. The same problems can be run from the command line without specifying `maxFE`, for example `platemo('algorithm',@NSGAII,'problem',{@UAVStatic,7},'N',40)` or `platemo('algorithm',@DNSGAII,'problem',{@UAVDynamic,2,2,3},'N',40)`.
+**Running an instance.**
 
-GUI runs are for exploration only. They do not collect reports, and the last generation may exceed the budget slightly. Their metric values are therefore not competition scores. Use `staticCECRun`/`staticCECScore` and `cecRun`/`cecScore` (see the quick start) to check an entry under the competition protocol. Some of PlatEMO's dynamic algorithms assume that feasible solutions are available when the environment changes; SGEA, for example, stops with an error when none is.
+1. Open the Test module (a single run with a plot of the population) or the Experiment module (several algorithms and runs, with a table of metric values).
+2. Under *Number of objectives* select **multi**, under *Encoding scheme* **real**, and under *Special difficulties* **constrained**. For `UAVDynamic`, also select **dynamic**; the algorithm list then shows PlatEMO's dynamic algorithms.
+3. Select an algorithm and the problem `UAVStatic` or `UAVDynamic`.
+4. Set the population size `N` and the problem parameters (table below). Leave `M` and `D` empty.
+5. Click *Start*. In the Experiment module, choose the metric (HV, IGD or IGDp) in the result display.
+
+| | `UAVStatic` | `UAVDynamic` |
+|---|---|---|
+| Parameters | `instance` (1–14); `anchor` (1 places the anchor in the initial population, 0 does not) | `terrain` (1 city, 2 suburban, 3 mountain), `severity` (1 low, 2 medium, 3 high), `frequency` (1 slow, 2 medium, 3 fast) |
+| Budget (`maxFE`) | Fixed at 10,000 | Fixed at 24B = 115,200, 57,600 or 23,040 for slow, medium or fast changes |
+| Environmental changes | — | After every B = 4,800, 2,400 or 960 evaluations, independent of `N`, as in the competition |
+| HV | Track A score formula: competition normalization and the reference point that includes the anchor | Per state, competition normalization, reference point (1.1, 1.1, 1.1), averaged over the states |
+| IGD, IGDp (IGD+) | Between the feasible solutions and the empirical reference front, competition normalization | Per state against that state's empirical reference front, competition normalization, averaged over the states with a feasible solution |
+
+Notes:
+
+- The budget is set by the problem. A different value entered in the `maxFE` field is replaced when the run starts; the field itself is not updated. A note is printed in the MATLAB command window (not when *Parallel execution* is ticked, because the runs then take place on parallel workers). The FE column of the Experiment module shows the budget that applies.
+- The empirical reference front of a static map is drawn as black dots in the Test module.
+- In Track B, IGDp corresponds to the competition score: the checkpoint score is 1/(1 + IGD+). The HV reference point (1.1, 1.1, 1.1) is tight, so HV stays at zero until solutions come close to the reference front, which is common in the city instances.
+- A metric value of NaN means that no feasible solution was found (in Track B, in any state). In Track B, states without a feasible solution are left out of the IGD and IGDp averages, whereas the competition scores such checkpoints as zero; GUI values can therefore look better than the competition score would be.
+- Dynamic algorithms in PlatEMO return the population before each change together with the final population. Algorithms without a change response, such as NSGA-II, return only the final population.
+- Some of PlatEMO's dynamic algorithms assume that feasible solutions are available when the environment changes; SGEA, for example, stops with an error when none is.
+- GUI runs do not collect reports, and the last generation may exceed the budget slightly. Use `staticCECRun`/`staticCECScore` and `cecRun`/`cecScore` (see the quick start) to check an entry under the competition protocol.
+
+The same problems can be run from the command line without specifying `maxFE`, for example `platemo('algorithm',@NSGAII,'problem',{@UAVStatic,7},'N',40)` or `platemo('algorithm',@DNSGAII,'problem',{@UAVDynamic,2,2,3},'N',40)`.
 
 ## Writing your algorithm
 

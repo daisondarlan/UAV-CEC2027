@@ -18,13 +18,15 @@ classdef UAVStatic < STATICUAVCEC
 % feasible starting solution). The empirical reference front of the map is
 % shown as black dots in the objective-space plot.
 %
-% The HV metric is replaced by the Track A score formula: the hypervolume
-% of the feasible nondominated solutions divided by that of the empirical
+% HV is computed with the Track A score formula: the hypervolume of the
+% feasible nondominated solutions divided by that of the empirical
 % reference front, after the competition normalization and with the
-% reference point that includes the anchor. PlatEMO's own HV places its
+% reference point that includes the anchor. (PlatEMO's own HV places its
 % reference point at 1.1 times the worst values on the reference front,
-% which can exclude every solution that is still far from the front. IGD is PlatEMO's own
-% (unnormalized) IGD to the empirical reference front.
+% which can exclude every solution that is still far from the front.)
+% IGD and IGDp are computed between the feasible solutions and the
+% empirical reference front after the same normalization; NaN means that
+% no feasible solution was found.
 %
 % Run setupUAVCEC('/path/to/PlatEMO') before platemo() in each session.
 
@@ -75,6 +77,23 @@ classdef UAVStatic < STATICUAVCEC
                 if isempty(Population), score=0; return; end
                 Q=staticCECQuality(Population.objs,Population.cons,obj.reference);
                 score=Q.score;
+            elseif any(strcmpi(name,{'IGD','IGDp'}))
+                if isempty(Population), score=NaN; return; end
+                F=Population.objs;
+                F=F(all(Population.cons<=0,2),:);
+                if isempty(F), score=NaN; return; end
+                lo=reshape(obj.reference.ideal,1,2); sc=reshape(obj.reference.scale,1,2);
+                A=(F-lo)./sc;
+                R=(obj.reference.objectives-lo)./sc;
+                d=zeros(size(R,1),1);
+                for j=1:size(R,1)
+                    if strcmpi(name,'IGD')
+                        d(j)=min(sqrt(sum((A-R(j,:)).^2,2)));
+                    else
+                        d(j)=min(sqrt(sum(max(A-R(j,:),0).^2,2)));
+                    end
+                end
+                score=mean(d);
             else
                 score=CalMetric@STATICUAVCEC(obj,metName,Population);
             end

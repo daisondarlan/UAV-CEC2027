@@ -18,8 +18,11 @@ classdef UAVDynamic < DYNUAV
 % HV, IGD and IGDp are computed per state against the empirical reference
 % front of that state, after the competition normalization, using only
 % feasible solutions, and then averaged over the states visited. HV uses
-% the normalized reference point (1.1, 1.1, 1.1); a state without a
-% feasible solution contributes zero HV and is left out of IGD and IGDp.
+% the normalized reference point (1.1, 1.1, 1.1), so it is zero until
+% solutions come close to the front; IGDp is the basis of the competition
+% score. A state without a feasible solution contributes zero HV and is
+% left out of IGD and IGDp (the competition scores such a checkpoint as
+% zero); NaN means that no state had a feasible solution.
 %
 % Official runs also collect reports and score 60 checkpoints. GUI results
 % are therefore not competition scores; use cecRun and cecScore for those.
@@ -36,10 +39,13 @@ classdef UAVDynamic < DYNUAV
     end
     methods
         function Setting(obj)
+            [t,s,f]=obj.ParameterSet(1,2,2);
+            assert(all(cellfun(@(v)isscalar(v)&&ismember(v,1:3),{t,s,f})),'UAVDynamic:Parameter', ...
+                'terrain, severity and frequency must each be 1, 2 or 3.');
+            obj.parameter={t,s,f};                    % canonical sampling and control points
             Setting@DYNUAV(obj);
-            [t,s]=obj.ParameterSet(1,2);
-            obj.terrainID=max(1,min(3,round(t)));
-            obj.severityID=max(1,min(3,round(s)));
+            obj.terrainID=t;
+            obj.severityID=s;
             assert(ismember(obj.taut,[10,25,50])&&obj.envStates==12,'UAVDynamic:Configuration','Unexpected instance settings.');
             obj.budgetPerState=96*obj.taut;                % B = 4800, 2400 or 960
             budget=24*obj.budgetPerState;
