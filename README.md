@@ -69,7 +69,7 @@ platemo()
 
 | GUI problem | Parameters | Notes |
 |---|---|---|
-| `UAVStatic` | `instance` (1–14), `anchor` (1 or 0) | The anchor is placed in the initial population by default. The empirical reference front is shown as black dots. |
+| `UAVStatic` | `instance` (1–14), `anchor` (1 or 0) | The anchor is placed in the initial population by default. The empirical reference front is shown as black dots. The HV metric uses the Track A score formula (normalization and reference point of the competition) on the final population; IGD is PlatEMO's IGD to the reference front. |
 | `UAVDynamic` | `terrain`, `severity`, `frequency` (each 1–3) | PlatEMO's dynamic convention: the state changes every `taut` generations (50, 25 or 10 for slow, medium or fast changes). A full cycle of 12 states needs 12 × N × `taut` evaluations, so increase `maxFE` accordingly. |
 
 The same problems can be run from the command line, for example `platemo('algorithm',@NSGAII,'problem',{@UAVStatic,7},'N',40,'maxFE',10000)`.

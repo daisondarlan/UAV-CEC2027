@@ -16,12 +16,20 @@ classdef UAVStatic < STATICUAVCEC
 % feasible starting solution). The empirical reference front of the map is
 % shown as black dots in the objective-space plot.
 %
+% The HV metric is replaced by the Track A score formula: the hypervolume
+% of the feasible nondominated solutions divided by that of the empirical
+% reference front, after the competition normalization and with the
+% reference point that includes the anchor. PlatEMO's own HV places its
+% reference point at 1.1 times the worst values on the reference front,
+% which can exclude every solution that is still far from the front. IGD is PlatEMO's own
+% (unnormalized) IGD to the empirical reference front.
+%
 % Run setupUAVCEC('/path/to/PlatEMO') before platemo() in each session.
 
     properties(SetAccess=private)
         useAnchor = true
         anchorDecision
-        referenceFront
+        reference
     end
     methods
         function Setting(obj)
@@ -35,7 +43,7 @@ classdef UAVStatic < STATICUAVCEC
             R=B.references{obj.instanceID};
             assert(R.instanceID==obj.instanceID&&R.D==obj.D,'UAVStatic:Reference','Reference does not match the map.');
             obj.anchorDecision=reshape(R.anchor,1,[]);
-            obj.referenceFront=R.objectives;
+            obj.reference=R;
         end
         function Population=Initialization(obj,N)
             if nargin<2, N=obj.N; end
@@ -53,7 +61,17 @@ classdef UAVStatic < STATICUAVCEC
         end
         function R=GetOptimum(obj,~)
             % Empirical reference front (not the true Pareto front).
-            R=obj.referenceFront;
+            R=obj.reference.objectives;
+        end
+        function score=CalMetric(obj,metName,Population)
+            if isa(metName,'function_handle'), name=func2str(metName); else, name=char(metName); end
+            if strcmpi(name,'HV')
+                if isempty(Population), score=0; return; end
+                Q=staticCECQuality(Population.objs,Population.cons,obj.reference);
+                score=Q.score;
+            else
+                score=CalMetric@STATICUAVCEC(obj,metName,Population);
+            end
         end
     end
 end
