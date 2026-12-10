@@ -204,7 +204,7 @@ and PlatEMO: Y. Tian, R. Cheng, X. Zhang and Y. Jin, "PlatEMO: A MATLAB platform
 
 ## Organizers
 
-Daison Darlan, Rammohan Mallipeddi, Adeyinka P. Adedigba and Oladayo S. Ajani, Kyungpook National University, Republic of Korea.
+Daison Darlan, Adeyinka P. Adedigba, Oladayo S. Ajani, Rammohan Mallipeddi and Ponnuthurai Nagaratnam Suganthan.
 
 Contact and submission instructions will be given here at launch.
 
