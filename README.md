@@ -52,6 +52,30 @@ S = cecRun('DNSGAIIReevalCEC', 2, 2, 3, 32, 20261205);
 
 The arguments are `staticCECRun(algorithm, instance, populationSize, seed, referenceFile, referenceHash)` and `cecRun(algorithm, terrain, severity, frequency, populationSize, seed)`. The scoring functions independently re-evaluate the reported solutions after the run, as the organizers will do for official entries. Scores must not be accessed during optimization.
 
+## Exploring the problems in the PlatEMO GUI
+
+The problems can also be selected in the PlatEMO GUI and solved with PlatEMO's own algorithms. To add them to the GUI's problem list, run once:
+
+```matlab
+installPlatEMOGUI('/path/to/PlatEMO')   % installPlatEMOGUI(..., 'remove') undoes it
+```
+
+This copies two problems into `Problems/Multi-objective optimization/UAV-CEC2027` inside PlatEMO. Both use the competition problem definitions unchanged. Then, in each MATLAB session:
+
+```matlab
+setupUAVCEC('/path/to/PlatEMO')
+platemo()
+```
+
+| GUI problem | Parameters | Notes |
+|---|---|---|
+| `UAVStatic` | `instance` (1–14), `anchor` (1 or 0) | The anchor is placed in the initial population by default. The empirical reference front is shown as black dots. |
+| `UAVDynamic` | `terrain`, `severity`, `frequency` (each 1–3) | PlatEMO's dynamic convention: the state changes every `taut` generations (50, 25 or 10 for slow, medium or fast changes). A full cycle of 12 states needs 12 × N × `taut` evaluations, so increase `maxFE` accordingly. |
+
+The same problems can be run from the command line, for example `platemo('algorithm',@NSGAII,'problem',{@UAVStatic,7},'N',40,'maxFE',10000)`.
+
+GUI runs are for exploration only. They do not enforce the exact Track A budget, do not collect reports, and in Track B the state changes per generation rather than after a fixed number of evaluations. They therefore do not give competition scores. Use `staticCECRun`/`staticCECScore` and `cecRun`/`cecScore` (see the quick start) to check an entry under the competition protocol.
+
 ## Writing your algorithm
 
 Each entry must be implemented as a PlatEMO `ALGORITHM` class. The following templates can be adapted to your method:
@@ -115,6 +139,7 @@ Each terrain–severity combination defines 12 physical states, corresponding to
 ```
 setupUAVCEC.m, check_installation.m     set-up and installation check
 templates/                              starting points for your algorithm
+installPlatEMOGUI.m, gui/               optional: the problems in the PlatEMO GUI (exploration only)
 static/                                 Track A
   platemo/STATICUAVCEC.m                  problem definition
   competition/                            counted interface, run and score functions, example algorithm
