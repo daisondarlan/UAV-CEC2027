@@ -206,8 +206,8 @@ and PlatEMO: Y. Tian, R. Cheng, X. Zhang and Y. Jin, "PlatEMO: A MATLAB platform
 
 - Daison Darlan, Three Major Convergence Research Institute, Kyungpook National University, Daegu, Republic of Korea
 - Adeyinka P. Adedigba, School of Artificial Intelligence, Kyungpook National University, Daegu, Republic of Korea
-- Oladayo S. Ajani, Kyungpook National University, Daegu, Republic of Korea
-- Rammohan Mallipeddi, School of Artificial Intelligence, Kyungpook National University, Daegu, Republic of Korea
+- Oladayo S. Ajani, School of Artificial Intelligence, Kyungpook National University, Daegu, Republic of Korea
+- Rammohan Mallipeddi, School of Artificial Intelligence and School of Electronics Engineering, Kyungpook National University, Daegu, Republic of Korea
 - Ponnuthurai Nagaratnam Suganthan, KINDI Center for Computing Research, Qatar University, Doha, Qatar
 
 Contact and submission instructions will be given here at launch.

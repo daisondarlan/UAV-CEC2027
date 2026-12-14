@@ -4,12 +4,19 @@ title: "UAV-CEC2027: Multiobjective Optimization for UAV Path Planning (static a
 authors:
   - family-names: Darlan
     given-names: Daison
-  - family-names: Mallipeddi
-    given-names: Rammohan
+    affiliation: "Three Major Convergence Research Institute, Kyungpook National University"
   - family-names: Adedigba
     given-names: Adeyinka P.
+    affiliation: "School of Artificial Intelligence, Kyungpook National University"
   - family-names: Ajani
     given-names: Oladayo S.
+    affiliation: "School of Artificial Intelligence, Kyungpook National University"
+  - family-names: Mallipeddi
+    given-names: Rammohan
+    affiliation: "School of Artificial Intelligence and School of Electronics Engineering, Kyungpook National University"
+  - family-names: Suganthan
+    given-names: Ponnuthurai Nagaratnam
+    affiliation: "KINDI Center for Computing Research, Qatar University"
 version: "1.0.0-rc1"
 preferred-citation:
   type: article
