@@ -192,7 +192,7 @@ The full workload for one entry is:
 | Optimization FEs (full budget) | 1,400,000 | 17,625,600 |
 | Independent scoring FEs (maximum) | 13,440 | 1,555,200 |
 
-Participants submit runnable source code, installation instructions, the algorithm configuration, details of tuning and external dependencies, a short method description and contact details. Competition participation is independent of paper submission to the congress.
+Participants submit runnable source code, installation instructions, the algorithm configuration, details of tuning and external dependencies, a short method description and contact details. Entry does not require a paper. Participants are encouraged to submit a paper on their method to the IEEE CEC 2027 special session [Evolutionary Computation for Planning, Navigation and Autonomous Systems](https://daisondarlan.github.io/cec2027-autonomous-systems/), which is organized together with this competition (full paper deadline 28 February 2027).
 
 ## Citation
 

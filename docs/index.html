@@ -51,7 +51,7 @@ nav a:hover,nav a:focus-visible{color:#fff;box-shadow:inset 0 -3px var(--haz)}
 @media(max-width:760px){nav .links{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:18px;width:100%;padding-bottom:4px}nav a{flex:none;padding:6px 0}}
 </style>
 <div class="draft">Proposed competition for IEEE CEC 2027. Rules and dates are provisional until acceptance and launch.</div>
-<nav aria-label="Sections"><div class="wrap"><b>UAV-CEC 2027</b><span class="links"><a href="#explore">3-D view</a><a href="#tracks">Tracks</a><a href="#problems">Problems</a><a href="#difficulty">Challenges</a><a href="#evaluation">Evaluation</a><a href="#participate">Participate</a><a href="#dates">Timeline</a><a href="#organizers">Organizers</a><a href="https://github.com/daisondarlan/UAV-CEC2027">Code</a><a href="https://github.com/daisondarlan/UAV-CEC2027/blob/main/docs/RULES.md">Rules</a></span></div></nav>
+<nav aria-label="Sections"><div class="wrap"><b>UAV-CEC 2027</b><span class="links"><a href="#explore">3-D view</a><a href="#tracks">Tracks</a><a href="#problems">Problems</a><a href="#difficulty">Challenges</a><a href="#evaluation">Evaluation</a><a href="#participate">Participate</a><a href="#dates">Timeline</a><a href="#organizers">Organizers</a><a href="https://daisondarlan.github.io/cec2027-autonomous-systems/">Special session</a><a href="https://github.com/daisondarlan/UAV-CEC2027">Code</a><a href="https://github.com/daisondarlan/UAV-CEC2027/blob/main/docs/RULES.md">Rules</a></span></div></nav>
 
 <style>
 .hero{background:var(--sky);color:#fff;padding-bottom:0}
@@ -78,7 +78,7 @@ nav a:hover,nav a:focus-visible{color:#fff;box-shadow:inset 0 -3px var(--haz)}
       <div style="color:#ffb27a;font-weight:600">IEEE Congress on Evolutionary Computation 2027 · proposed competition</div>
       <h1>Multiobjective Optimization for UAV Path Planning</h1>
       <p class="lead">This competition examines how effectively optimization algorithms find feasible solutions, approximate Pareto fronts and adapt to environmental changes. The benchmark comprises 41 constrained multiobjective optimization problems based on three-dimensional unmanned aerial vehicle (UAV) path planning, divided into static and dynamic tracks. Participants may enter either or both tracks, and specialized knowledge of UAV path planning is not required.</p>
-      <p class="cta"><a class="btn" href="https://github.com/daisondarlan/UAV-CEC2027">Get the package</a><a class="btn ghost" href="https://github.com/daisondarlan/UAV-CEC2027/blob/main/docs/RULES.md">Read the rules</a></p>
+      <p class="cta"><a class="btn" href="https://github.com/daisondarlan/UAV-CEC2027">Get the package</a><a class="btn ghost" href="https://github.com/daisondarlan/UAV-CEC2027/blob/main/docs/RULES.md">Read the rules</a><a class="btn ghost" href="https://daisondarlan.github.io/cec2027-autonomous-systems/">Special session</a></p>
     </div>
     <div class="facts" aria-label="Key figures">
       <div><span class="num">2</span><span>tracks, ranked independently</span></div>
@@ -336,6 +336,7 @@ S = cecRun('DNSGAIIReevalCEC', 2, 2, 3, 32, seed);
     <details><summary>Is the population size fixed?</summary><p>No. The population size is chosen by the participant. The budget is fixed in function evaluations, and in Track B the environmental changes occur after a fixed number of evaluations, so a larger population completes fewer generations per state.</p></details>
     <details><summary>May I use the map geometry?</summary><p>Yes, the public map geometry can be used to construct candidate solutions. Objective and constraint values must be obtained only through the counted evaluation interface. Precomputed banks of optimized flight paths and transfer of information between official runs are prohibited.</p></details>
     <details><summary>What if my algorithm finds no feasible solution?</summary><p>Failure to find feasible solutions is not by itself grounds for invalidating a run. The run keeps the score it achieved, and a report without any feasible solution scores zero. Runs that exceed the budget or report decision vectors they did not evaluate are invalid.</p></details>
+    <details><summary>Do I need to submit a paper?</summary><p>No. Entry does not require a paper. Participants are encouraged to describe their method in a paper submitted to the IEEE CEC 2027 special session <a href="https://daisondarlan.github.io/cec2027-autonomous-systems/">Evolutionary Computation for Planning, Navigation and Autonomous Systems</a>, which is organized together with this competition. The full paper deadline is 28 February 2027, and session papers are reviewed in the same way as regular conference papers.</p></details>
     <details><summary>Can I enter both tracks?</summary><p>Yes. Participants may enter either or both tracks, with the same algorithm or different ones. The two tracks are ranked independently.</p></details>
     <details><summary>Is Track A identical to the published static benchmark?</summary><p>No. The competition uses the 14 published maps, but with modifications to the representation and the evaluation protocol: deterministic, conservative constraint evaluation instead of randomized repair, adjusted start and goal altitudes where necessary, and more control points in instances 1 and 3.</p></details>
   </div>
@@ -355,7 +356,7 @@ S = cecRun('DNSGAIIReevalCEC', 2, 2, 3, 32, seed);
     <div><time>31 May 2027</time><span>Code and configuration due</span></div>
     <div><time>25–28 Jul 2027</time><span>Results presented at IEEE CEC 2027</span></div>
   </div>
-  <p class="cap" style="margin-top:14px">All dates are provisional until the competition is accepted. Competition entry is separate from paper submission to the congress.</p>
+  <p class="cap" style="margin-top:14px">All dates are provisional until the competition is accepted. Entry does not require a paper. Participants are encouraged to submit a paper on their method to the accepted special session <a href="https://daisondarlan.github.io/cec2027-autonomous-systems/">Evolutionary Computation for Planning, Navigation and Autonomous Systems</a> (full paper deadline 28 February 2027).</p>
 </div></section>
 
 <style>
