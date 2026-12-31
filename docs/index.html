@@ -413,13 +413,18 @@ S = cecRun('DNSGAIIReevalCEC', 2, 2, 3, 32, seed);
 </div></section>
 
 <style>
-.people{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
-.people div{border-top:3px solid var(--sky);padding-top:10px;font-size:15px}
-:root[data-theme=dark] .people div{border-top-color:#5b86c4}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .people div{border-top-color:#5b86c4}}
-.people b{display:block;font-size:17px}
-@media(max-width:900px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.people{grid-template-columns:1fr}}
+.orgs{border-top:1px solid var(--line)}
+.org{display:grid;grid-template-columns:3.2rem minmax(0,17rem) minmax(0,1fr);gap:16px 22px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.ini{width:3.2rem;height:3.2rem;border-radius:50%;background:var(--sky);color:#fff;display:grid;place-items:center;font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;font-size:18px}
+:root[data-theme=dark] .ini{background:#1f4f8f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ini{background:#1f4f8f}}
+.org b{display:block;font-size:17.5px}
+.org .aff{font-size:15px;color:var(--mute)}
+.org a{font-size:14.5px;overflow-wrap:anywhere}
+.org details summary{cursor:pointer;font-weight:600;color:var(--ink);list-style-position:outside}
+.org details summary:focus-visible{outline:2px solid var(--haz);outline-offset:2px}
+.org details p{font-size:15.5px;margin:.5em 0 0;max-width:none}
+@media(max-width:760px){.org{grid-template-columns:3.2rem minmax(0,1fr)}.org details{grid-column:1/-1}}
 footer{background:var(--sky);color:#cfdcee;font-size:14.5px}
 footer a{color:#fff}
 footer .cols{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
@@ -427,12 +432,32 @@ footer .cols{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
 </style>
 <section class="band tint" id="organizers"><div class="wrap">
   <h2>Organizers</h2>
-  <div class="people">
-    <div><b>Dr. Daison Darlan</b>Three Major Convergence Research Institute, Kyungpook National University, Korea</div>
-    <div><b>Dr. Adeyinka P. Adedigba</b>School of Artificial Intelligence, Kyungpook National University, Korea</div>
-    <div><b>Dr. Oladayo S. Ajani</b>School of Artificial Intelligence, Kyungpook National University, Korea</div>
-    <div><b>Prof. Rammohan Mallipeddi</b>School of Artificial Intelligence and School of Electronics Engineering, Kyungpook National University, Korea</div>
-    <div><b>Prof. Ponnuthurai Nagaratnam Suganthan</b>KINDI Center for Computing Research, Qatar University, Qatar</div>
+  <div class="orgs">
+    <div class="org">
+      <span class="ini" aria-hidden="true">DD</span>
+      <div><b>Dr. Daison Darlan</b><span class="aff">Three Major Convergence Research Institute, Kyungpook National University, Korea</span><br><a href="mailto:darlan.daison@knu.ac.kr">darlan.daison@knu.ac.kr</a></div>
+      <details><summary>Biography</summary><p>Daison Darlan is a postdoctoral researcher at the Three Major Convergence Research Institute, Kyungpook National University (KNU), Republic of Korea, and a member of the Evolutionary Computation and Intelligent Systems (ECIS) Laboratory. He received the B.Tech. degree in Aerospace Engineering from Amity University, India, in 2021 and the integrated M.S.–Ph.D. degree in Artificial Intelligence from KNU in 2026. His research interests include evolutionary multiobjective optimization, adaptive search, reinforcement learning and neuro-inspired computation. He is the first author of the static UAV path planning benchmark and the subsequent work on domain-specific evolutionary operators published in <i>Swarm and Evolutionary Computation</i>, and has developed experience-guided evolutionary search methods for UAV path planning. His work also includes open-source benchmark implementations and reproducible algorithm evaluation. He received the KINGS Academic Scholarship (2022–2024) and the G-KNU Academic Scholarship (2025).</p></details>
+    </div>
+    <div class="org">
+      <span class="ini" aria-hidden="true">AA</span>
+      <div><b>Dr. Adeyinka P. Adedigba</b><span class="aff">School of Artificial Intelligence, Kyungpook National University, Korea</span><br><a href="mailto:yinkpeace@gmail.com">yinkpeace@gmail.com</a></div>
+      <details><summary>Biography</summary><p>Adeyinka P. Adedigba is a postdoctoral researcher at the School of Artificial Intelligence, KNU. He received the B.Eng. degree in Electrical and Electronics Engineering from the Federal University of Technology, Minna, Nigeria, in 2015, the M.Sc. degree (with distinction) from the University of Ibadan in 2022, and the Ph.D. degree in Artificial Intelligence from KNU in 2026. His research interests include cooperative coevolution, multi-robot task allocation and scheduling, evolutionary multiobjective optimization, explainable AI and robotics. His work includes a cooperative coevolutionary genetic algorithm for multi-robot scheduling in Antarctica, published in <i>Swarm and Evolutionary Computation</i>, and multiobjective counterfactual explanation generation in <i>Engineering Applications of Artificial Intelligence</i>. He has participated in funded engineering research projects in Nigeria and received the BK21 FOUR Graduate Innovation Project Grand Prize at KNU in 2026. He is a member of IEEE.</p></details>
+    </div>
+    <div class="org">
+      <span class="ini" aria-hidden="true">OA</span>
+      <div><b>Dr. Oladayo S. Ajani</b><span class="aff">School of Artificial Intelligence, Kyungpook National University, Korea</span><br><a href="mailto:oladayosolomon@gmail.com">oladayosolomon@gmail.com</a></div>
+      <details><summary>Biography</summary><p>Oladayo S. Ajani is a research professor affiliated with the School of Artificial Intelligence, KNU. He received the bachelor's degree in Computer Engineering from the Federal University of Technology, Minna, Nigeria, in 2015 and the master's degree in Mechatronics and Robotics Engineering from Egypt-Japan University of Science and Technology, Egypt, in 2020, and the Ph.D. degree from KNU in 2024. His research focuses on evolutionary multiobjective optimization, neuroevolution, reinforcement learning, surrogate-assisted search and the analysis of high-dimensional fitness landscapes. He is the first author of work on deep reinforcement learning as multiobjective optimization benchmarks, prediction-guided multiobjective reinforcement learning, and surrogate-assisted multiobjective covariance matrix adaptation evolution strategies. His recent work includes intrinsic dimension estimation in multiobjective landscapes and dimensionality reduction for neuroevolution, presented at GECCO 2026. He is also a co-author of the published static UAV path planning benchmark and related evolutionary algorithms.</p></details>
+    </div>
+    <div class="org">
+      <span class="ini" aria-hidden="true">RM</span>
+      <div><b>Prof. Rammohan Mallipeddi</b><span class="aff">School of Artificial Intelligence and School of Electronics Engineering, Kyungpook National University, Korea</span><br><a href="mailto:mallipeddi@knu.ac.kr">mallipeddi@knu.ac.kr</a></div>
+      <details><summary>Biography</summary><p>Rammohan Mallipeddi (Senior Member, IEEE) is a full professor at the School of Artificial Intelligence and the School of Electronics Engineering, KNU, where he leads the ECIS Laboratory. He received the master's and Ph.D. degrees in Computer Control and Automation from Nanyang Technological University (NTU), Singapore, in 2007 and 2010, respectively. He held research appointments at NTU and KNU before joining the KNU faculty in 2012. His research covers evolutionary computation, single- and multiobjective optimization, constraint handling, machine learning, deep learning, robotics and intelligent control systems. He has served as an associate editor for <i>IEEE Transactions on Systems, Man, and Cybernetics: Systems</i>, <i>Swarm and Evolutionary Computation</i>, <i>Information Sciences</i>, <i>Engineering Applications of Artificial Intelligence</i>, and <i>Computers and Electrical Engineering</i>. His contributions to competition benchmarking include the CEC 2010 constrained real-parameter optimization technical report and co-organization of CEC 2017 and 2018 numerical optimization competitions.</p></details>
+    </div>
+    <div class="org">
+      <span class="ini" aria-hidden="true">PNS</span>
+      <div><b>Prof. Ponnuthurai Nagaratnam Suganthan</b><span class="aff">KINDI Center for Computing Research, Qatar University, Qatar</span><br><a href="mailto:p.n.suganthan@gmail.com">p.n.suganthan@gmail.com</a></div>
+      <details><summary>Biography</summary><p>Ponnuthurai Nagaratnam Suganthan (Fellow, IEEE) is a research professor at the KINDI Center for Computing Research, Qatar University. He studied Electrical and Information Engineering at the University of Cambridge, United Kingdom, and held academic appointments at the University of Queensland and NTU before joining Qatar University in 2022. He is a founding co-editor-in-chief of <i>Swarm and Evolutionary Computation</i> and has held associate editorships for <i>IEEE Transactions on Evolutionary Computation</i>, <i>IEEE Transactions on Cybernetics</i>, <i>IEEE Transactions on Systems, Man, and Cybernetics: Systems</i>, <i>Applied Soft Computing</i>, <i>Neurocomputing</i>, <i>Information Sciences</i> and <i>Pattern Recognition</i>. His research encompasses swarm and evolutionary algorithms, pattern recognition, deep learning and machine learning applications. He was recognized as a Highly Cited Researcher in computer science annually from 2015 to 2023, served as General Chair of IEEE SSCI 2013 and as an elected member of the IEEE CIS Administrative Committee (2014–2016), and was an IEEE CIS Distinguished Lecturer (2018–2021). He has extensive experience developing benchmark suites and organizing CEC numerical optimization competitions, including the 2025 constrained single- and multiobjective competition.</p></details>
+    </div>
   </div>
 </div></section>
 
