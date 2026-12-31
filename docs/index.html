@@ -50,7 +50,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .countstrip .side{font-size:15px;color:var(--mute)}
 .countstrip .side .t{font-variant-numeric:tabular-nums;white-space:nowrap}
 .countstrip .side .t b{color:var(--ink);font-weight:600}
-.draft{background:var(--haz2);color:light-dark(#7a3200,#ffc9a3);font-size:14px;padding:8px max(5vw,16px);text-align:center}
+@media(max-width:600px){.countstrip .lbl{display:block}.countstrip .timer{font-size:24px}}
 nav{position:sticky;top:0;z-index:5;background:var(--sky);color:#fff;padding:0 max(5vw,16px)}
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;min-height:52px}
 nav b{font-family:"Barlow Semi Condensed",sans-serif;font-size:19px;margin-right:auto;letter-spacing:.01em}
@@ -59,7 +59,6 @@ nav a{color:#dce7f5;text-decoration:none;font-size:15px;padding:12px 0}
 nav a:hover,nav a:focus-visible{color:#fff;box-shadow:inset 0 -3px var(--haz)}
 @media(max-width:760px){nav .links{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:18px;width:100%;padding-bottom:4px}nav a{flex:none;padding:6px 0}}
 </style>
-<div class="draft">Accepted competition at IEEE CEC 2027, Edinburgh, Scotland, UK, 25–28 July 2027. The competition opens on 25 January 2027.</div>
 <nav aria-label="Sections"><div class="wrap"><b>UAV-CEC 2027</b><span class="links"><a href="#explore">3-D view</a><a href="#tracks">Tracks</a><a href="#problems">Problems</a><a href="#difficulty">Challenges</a><a href="#evaluation">Evaluation</a><a href="#participate">Participate</a><a href="#dates">Timeline</a><a href="#organizers">Organizers</a><a href="#session">Special session</a><a href="https://github.com/daisondarlan/UAV-CEC2027">Code</a><a href="https://github.com/daisondarlan/UAV-CEC2027/blob/main/docs/RULES.md">Rules</a></span></div></nav>
 
 <style>
@@ -104,7 +103,7 @@ nav a:hover,nav a:focus-visible{color:#fff;box-shadow:inset 0 -3px var(--haz)}
   </div>
 </div></header>
 <div class="countstrip" aria-label="Deadlines"><div class="wrap">
-  <div class="main"><span class="lbl">Code and configuration due in</span><span class="timer" id="t-code" role="timer" aria-live="off" data-deadline="2027-06-01T11:59:00Z" data-passed="The code and configuration deadline has passed.">31 May 2027</span><span class="loc">Mon 31 May 2027, 23:59 AoE (UTC−12)<span data-local-for="t-code" style="display:block"></span></span></div>
+  <div class="main"><span class="lbl">Code and configuration due in</span> <span class="timer" id="t-code" role="timer" aria-live="off" data-deadline="2027-06-01T11:59:00Z" data-passed="The code and configuration deadline has passed.">31 May 2027</span><span class="loc">Mon 31 May 2027, 23:59 AoE (UTC−12)<span data-local-for="t-code" style="display:block"></span></span></div>
   <div class="side"><a href="#session">Special session papers</a> due in <span class="t" id="t-paper" role="timer" aria-live="off" data-deadline="2027-03-01T11:59:00Z" data-passed="(deadline passed)">28 Feb 2027</span><br>Sun 28 Feb 2027, 23:59 AoE</div>
 </div></div>
 <script>
