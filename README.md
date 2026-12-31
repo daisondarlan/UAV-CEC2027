@@ -1,6 +1,6 @@
 # Multiobjective Optimization for UAV Path Planning: Static and Dynamic Challenges
 
-Proposed competition for the IEEE Congress on Evolutionary Computation (CEC) 2027.
+Competition at the IEEE Congress on Evolutionary Computation (CEC) 2027, Edinburgh, Scotland, UK, 25–28 July 2027.
 
 This repository provides a suite of constrained multiobjective optimization problems based on three-dimensional unmanned aerial vehicle (UAV) path planning. The competition examines how effectively optimization algorithms find feasible solutions, approximate Pareto fronts and adapt to environmental changes. Flight paths are represented using clamped cubic B-splines, subject to geometric and flight constraints.
 
@@ -19,7 +19,7 @@ The tracks are ranked independently. All variables are real-valued, and speciali
 
 [Competition website](https://daisondarlan.github.io/UAV-CEC2027/) (including interactive 3-D visualizations) · [Competition rules](docs/RULES.md)
 
-> This is a proposed competition. Rules and dates may change until it is accepted and launched.
+> The competition opens on 25 January 2027. Entrants are encouraged, but not required, to submit a paper to the associated [special session](https://daisondarlan.github.io/cec2027-autonomous-systems/) (full paper deadline 28 February 2027).
 
 ## Requirements
 
@@ -210,7 +210,11 @@ and PlatEMO: Y. Tian, R. Cheng, X. Zhang and Y. Jin, "PlatEMO: A MATLAB platform
 - Rammohan Mallipeddi, School of Artificial Intelligence and School of Electronics Engineering, Kyungpook National University, Daegu, Republic of Korea
 - Ponnuthurai Nagaratnam Suganthan, KINDI Center for Computing Research, Qatar University, Doha, Qatar
 
-Contact and submission instructions will be given here at launch.
+Contact: Daison Darlan, darlan.daison@knu.ac.kr. Instructions for submitting entries will be given here when the competition opens on 25 January 2027.
+
+## Special session
+
+The competition is associated with the IEEE CEC 2027 special session [Evolutionary Computation for Planning, Navigation and Autonomous Systems](https://daisondarlan.github.io/cec2027-autonomous-systems/) ([call for papers](https://daisondarlan.github.io/cec2027-autonomous-systems/CEC2027_Special_Session_CFP.pdf)). Papers are submitted through [EDAS](https://edas.info/N35695) by 28 February 2027, choosing the session title as the research topic. A paper is not required to enter the competition, and entries are evaluated independently of paper review. Because the paper deadline comes before the code deadline, papers report results obtained with this package and its scoring functions; official competition results are computed by the organizers after 31 May 2027.
 
 ## Licence
 

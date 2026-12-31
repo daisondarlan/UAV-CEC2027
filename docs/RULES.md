@@ -2,7 +2,7 @@
 
 IEEE CEC 2027 competition on Multiobjective Optimization for UAV Path Planning: Static and Dynamic Challenges.
 
-> Proposed competition. These rules may change until the competition is accepted and launched; the version in this repository at launch is the one that applies.
+> Accepted competition at IEEE CEC 2027. These rules may be clarified until the competition opens on 25 January 2027; the version in this repository on that date is the one that applies.
 
 Participants may enter one or both tracks using the same algorithm or different algorithms. The tracks are ranked independently.
 

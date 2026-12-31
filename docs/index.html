@@ -50,8 +50,8 @@ nav a{color:#dce7f5;text-decoration:none;font-size:15px;padding:12px 0}
 nav a:hover,nav a:focus-visible{color:#fff;box-shadow:inset 0 -3px var(--haz)}
 @media(max-width:760px){nav .links{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:18px;width:100%;padding-bottom:4px}nav a{flex:none;padding:6px 0}}
 </style>
-<div class="draft">Proposed competition for IEEE CEC 2027. Rules and dates are provisional until acceptance and launch.</div>
-<nav aria-label="Sections"><div class="wrap"><b>UAV-CEC 2027</b><span class="links"><a href="#explore">3-D view</a><a href="#tracks">Tracks</a><a href="#problems">Problems</a><a href="#difficulty">Challenges</a><a href="#evaluation">Evaluation</a><a href="#participate">Participate</a><a href="#dates">Timeline</a><a href="#organizers">Organizers</a><a href="https://daisondarlan.github.io/cec2027-autonomous-systems/">Special session</a><a href="https://github.com/daisondarlan/UAV-CEC2027">Code</a><a href="https://github.com/daisondarlan/UAV-CEC2027/blob/main/docs/RULES.md">Rules</a></span></div></nav>
+<div class="draft">Accepted competition at IEEE CEC 2027, Edinburgh, Scotland, UK, 25–28 July 2027. The competition opens on 25 January 2027.</div>
+<nav aria-label="Sections"><div class="wrap"><b>UAV-CEC 2027</b><span class="links"><a href="#explore">3-D view</a><a href="#tracks">Tracks</a><a href="#problems">Problems</a><a href="#difficulty">Challenges</a><a href="#evaluation">Evaluation</a><a href="#participate">Participate</a><a href="#dates">Timeline</a><a href="#organizers">Organizers</a><a href="#session">Special session</a><a href="https://github.com/daisondarlan/UAV-CEC2027">Code</a><a href="https://github.com/daisondarlan/UAV-CEC2027/blob/main/docs/RULES.md">Rules</a></span></div></nav>
 
 <style>
 .hero{background:var(--sky);color:#fff;padding-bottom:0}
@@ -75,10 +75,10 @@ nav a:hover,nav a:focus-visible{color:#fff;box-shadow:inset 0 -3px var(--haz)}
 <header class="band hero" id="top"><div class="wrap">
   <div class="top">
     <div>
-      <div style="color:#ffb27a;font-weight:600">IEEE Congress on Evolutionary Computation 2027 · proposed competition</div>
+      <div style="color:#ffb27a;font-weight:600">IEEE Congress on Evolutionary Computation 2027 · Edinburgh, 25–28 July 2027</div>
       <h1>Multiobjective Optimization for UAV Path Planning</h1>
       <p class="lead">This competition examines how effectively optimization algorithms find feasible solutions, approximate Pareto fronts and adapt to environmental changes. The benchmark comprises 41 constrained multiobjective optimization problems based on three-dimensional unmanned aerial vehicle (UAV) path planning, divided into static and dynamic tracks. Participants may enter either or both tracks, and specialized knowledge of UAV path planning is not required.</p>
-      <p class="cta"><a class="btn" href="https://github.com/daisondarlan/UAV-CEC2027">Get the package</a><a class="btn ghost" href="https://github.com/daisondarlan/UAV-CEC2027/blob/main/docs/RULES.md">Read the rules</a><a class="btn ghost" href="https://daisondarlan.github.io/cec2027-autonomous-systems/">Special session</a></p>
+      <p class="cta"><a class="btn" href="https://github.com/daisondarlan/UAV-CEC2027">Get the package</a><a class="btn ghost" href="https://github.com/daisondarlan/UAV-CEC2027/blob/main/docs/RULES.md">Read the rules</a><a class="btn ghost" href="#session">Special session</a></p>
     </div>
     <div class="facts" aria-label="Key figures">
       <div><span class="num">2</span><span>tracks, ranked independently</span></div>
@@ -348,15 +348,27 @@ S = cecRun('DNSGAIIReevalCEC', 2, 2, 3, 32, seed);
 .dates time{font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;font-size:19px;white-space:nowrap;color:var(--haz)}
 @media(max-width:760px){.dates{grid-template-columns:1fr}}
 </style>
-<section class="band tint" id="dates"><div class="wrap">
-  <h2>Proposed competition timeline</h2>
+<section class="band tint" id="session"><div class="wrap">
+  <h2>Special session and papers</h2>
+  <p>The competition is associated with the IEEE CEC 2027 special session <a href="https://daisondarlan.github.io/cec2027-autonomous-systems/">Evolutionary Computation for Planning, Navigation and Autonomous Systems</a>. Participants are encouraged to describe their method and findings in a paper submitted to this session. A paper is not required to enter the competition, and entries are evaluated independently of paper review. The session also accepts papers beyond the competition.</p>
+  <div class="rules">
+    <div><b>Deadline</b><p>Full papers (up to 8 pages) are due on 28 February 2027. Acceptance is notified on 7 April 2027.</p></div>
+    <div><b>Submission</b><p>Submit through <a href="https://edas.info/N35695">EDAS</a> and select “Evolutionary Computation for Planning, Navigation and Autonomous Systems” from the list of research topics.</p></div>
+    <div><b>Results in the paper</b><p>The paper deadline comes before the code deadline, so papers report results obtained with the public package and scoring functions. Official competition results are computed by the organizers after 31 May 2027.</p></div>
+  </div>
+  <p class="cta" style="margin-top:0"><a class="btn" href="https://daisondarlan.github.io/cec2027-autonomous-systems/">Special session website</a><a class="btn ghost" style="color:inherit;box-shadow:inset 0 0 0 1.5px var(--line)" href="https://daisondarlan.github.io/cec2027-autonomous-systems/CEC2027_Special_Session_CFP.pdf">Call for papers (PDF)</a></p>
+</div></section>
+
+<section class="band" id="dates"><div class="wrap">
+  <h2>Competition timeline</h2>
   <div class="dates">
     <div><time>25 Jan 2027</time><span>Competition opens: package and rules released</span></div>
+    <div><time>28 Feb 2027</time><span>Special session paper deadline (optional for entrants)</span></div>
     <div><time>30 Apr 2027</time><span>Registration of intent</span></div>
     <div><time>31 May 2027</time><span>Code and configuration due</span></div>
     <div><time>25–28 Jul 2027</time><span>Results presented at IEEE CEC 2027</span></div>
   </div>
-  <p class="cap" style="margin-top:14px">All dates are provisional until the competition is accepted. Entry does not require a paper. Participants are encouraged to submit a paper on their method to the accepted special session <a href="https://daisondarlan.github.io/cec2027-autonomous-systems/">Evolutionary Computation for Planning, Navigation and Autonomous Systems</a> (full paper deadline 28 February 2027).</p>
+  <p class="cap" style="margin-top:14px">Entry does not require a paper; see <a href="#session">Special session and papers</a>. Conference dates are given on the <a href="https://ieeecec.org/2027">IEEE CEC 2027 website</a>.</p>
 </div></section>
 
 <style>
@@ -372,7 +384,7 @@ footer a{color:#fff}
 footer .cols{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
 @media(max-width:760px){footer .cols{grid-template-columns:1fr}}
 </style>
-<section class="band" id="organizers"><div class="wrap">
+<section class="band tint" id="organizers"><div class="wrap">
   <h2>Organizers</h2>
   <div class="people">
     <div><b>Daison Darlan</b>Three Major Convergence Research Institute, Kyungpook National University, Korea</div>
@@ -389,8 +401,8 @@ footer .cols{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
     <p>The problems run on PlatEMO: Y. Tian, R. Cheng, X. Zhang and Y. Jin, <i>IEEE Computational Intelligence Magazine</i>, 12(4), 2017.</p>
   </div>
   <div>
-    <p style="margin-top:0"><b style="color:#fff">Contact.</b> The contact address and submission link will be given here at launch.</p>
-    <p><a href="https://ieeecec.org/2027/">IEEE CEC 2027</a></p>
+    <p style="margin-top:0"><b style="color:#fff">Contact.</b> Daison Darlan, <a href="mailto:darlan.daison@knu.ac.kr">darlan.daison@knu.ac.kr</a>. Instructions for submitting entries will be given here when the competition opens on 25 January 2027.</p>
+    <p><a href="https://ieeecec.org/2027/">IEEE CEC 2027</a> · <a href="https://daisondarlan.github.io/cec2027-autonomous-systems/">Special session</a></p>
   </div>
 </div></footer>
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
