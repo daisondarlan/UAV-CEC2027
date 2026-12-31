@@ -41,6 +41,15 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <body>
 
 <style>
+.countstrip{background:var(--haz2);padding:14px max(5vw,16px)}
+.countstrip .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 36px}
+.countstrip .lbl{font-weight:600;margin-right:8px;white-space:nowrap}
+.countstrip .timer{font-family:"Barlow Semi Condensed",sans-serif;font-size:26px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.countstrip .timer b{color:var(--haz);font-weight:700}
+.countstrip .loc{display:block;font-size:14px;color:var(--mute)}
+.countstrip .side{font-size:15px;color:var(--mute)}
+.countstrip .side .t{font-variant-numeric:tabular-nums;white-space:nowrap}
+.countstrip .side .t b{color:var(--ink);font-weight:600}
 .draft{background:var(--haz2);color:light-dark(#7a3200,#ffc9a3);font-size:14px;padding:8px max(5vw,16px);text-align:center}
 nav{position:sticky;top:0;z-index:5;background:var(--sky);color:#fff;padding:0 max(5vw,16px)}
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;min-height:52px}
@@ -94,6 +103,39 @@ nav a:hover,nav a:focus-visible{color:#fff;box-shadow:inset 0 -3px var(--haz)}
     <div class="labels"><div><b>Track A · static</b>A flight path is defined by spline control points. It must clear buildings, remain below the altitude ceiling and avoid restricted airspace.</div><div><b>Track B · dynamic</b>Hazards are represented as three-dimensional volumes that can move, appear or change size. Orange hazards affect feasibility and flight risk, whereas the blue weather cell affects only flight risk.</div></div>
   </div>
 </div></header>
+<div class="countstrip" aria-label="Deadlines"><div class="wrap">
+  <div class="main"><span class="lbl">Code and configuration due in</span><span class="timer" id="t-code" role="timer" aria-live="off" data-deadline="2027-06-01T11:59:00Z" data-passed="The code and configuration deadline has passed.">31 May 2027</span><span class="loc">Mon 31 May 2027, 23:59 AoE (UTC−12)<span data-local-for="t-code" style="display:block"></span></span></div>
+  <div class="side"><a href="#session">Special session papers</a> due in <span class="t" id="t-paper" role="timer" aria-live="off" data-deadline="2027-03-01T11:59:00Z" data-passed="(deadline passed)">28 Feb 2027</span><br>Sun 28 Feb 2027, 23:59 AoE</div>
+</div></div>
+<script>
+// Live deadline timers. Each element with data-deadline (an ISO instant in UTC)
+// shows the remaining time and, in [data-local-for], the deadline in the visitor's time zone.
+(function(){
+  var els=[].slice.call(document.querySelectorAll('[data-deadline]'));
+  if(!els.length) return;
+  function pad(n){return (n<10?'0':'')+n;}
+  var fmt;
+  try{fmt=new Intl.DateTimeFormat(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZoneName:'short'});}catch(e){fmt=null;}
+  els.forEach(function(el){
+    var t=new Date(el.getAttribute('data-deadline'));
+    var loc=document.querySelector('[data-local-for="'+el.id+'"]');
+    if(loc&&fmt){loc.textContent=fmt.format(t)+' in your time zone';}
+  });
+  function tick(){
+    var now=Date.now(), running=false;
+    els.forEach(function(el){
+      var ms=new Date(el.getAttribute('data-deadline')).getTime()-now;
+      if(ms<=0){el.textContent=el.getAttribute('data-passed')||'Deadline passed';return;}
+      running=true;
+      var s=Math.floor(ms/1000), d=Math.floor(s/86400); s-=d*86400;
+      var h=Math.floor(s/3600); s-=h*3600; var m=Math.floor(s/60); s-=m*60;
+      el.innerHTML='<b>'+d+'</b> '+(d===1?'day':'days')+' <b>'+pad(h)+':'+pad(m)+':'+pad(s)+'</b>';
+    });
+    if(!running) clearInterval(timer);
+  }
+  var timer=setInterval(tick,1000); tick();
+})();
+</script>
 
 <style>
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
@@ -365,7 +407,7 @@ S = cecRun('DNSGAIIReevalCEC', 2, 2, 3, 32, seed);
     <div><time>25 Jan 2027</time><span>Competition opens: package and rules released</span></div>
     <div><time>28 Feb 2027</time><span>Special session paper deadline (optional for entrants)</span></div>
     <div><time>30 Apr 2027</time><span>Registration of intent</span></div>
-    <div><time>31 May 2027</time><span>Code and configuration due</span></div>
+    <div><time>31 May 2027</time><span>Code and configuration due (23:59 AoE)</span></div>
     <div><time>25–28 Jul 2027</time><span>Results presented at IEEE CEC 2027</span></div>
   </div>
   <p class="cap" style="margin-top:14px">Entry does not require a paper; see <a href="#session">Special session and papers</a>. Conference dates are given on the <a href="https://ieeecec.org/2027">IEEE CEC 2027 website</a>.</p>
